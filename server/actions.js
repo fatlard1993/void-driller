@@ -1,4 +1,4 @@
-import { refuse } from '@fatlard1993/web-game-framework';
+import { refuse } from '@vanilla-bean/web-game-framework';
 
 import { drills, engines, items, parts, vehicles } from '../constants';
 import { gameLog } from '../utils/logger.js';

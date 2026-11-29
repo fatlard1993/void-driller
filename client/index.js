@@ -4,7 +4,7 @@ import './background';
 import router from './router';
 import { frameLoaderStyles, frameToolbarStyles } from './shared/frame';
 
-import '@fatlard1993/web-game-framework/client/socket';
+import '@vanilla-bean/web-game-framework/client/socket';
 import '@vanilla-bean/components/app/reloadOnBuild';
 
 appendStyles(`

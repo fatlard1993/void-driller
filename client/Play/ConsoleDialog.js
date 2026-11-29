@@ -24,7 +24,7 @@ import {
 import { DrillImage, EngineImage, ItemImage, MineralImage, PartImage, VehicleImage } from '../shared/SpriteSheetImage';
 import { Card, cardEdge } from '../shared/Card';
 import { CardGrid } from '../shared/CardGrid';
-import { act } from '@fatlard1993/web-game-framework/client';
+import { act } from '@vanilla-bean/web-game-framework/client';
 import BaseDialog from '../shared/BaseDialog';
 import gameContext from '../shared/gameContext';
 import { drills, engines, items, minerals, parts, playerAchievements, vehicles } from '../../constants';

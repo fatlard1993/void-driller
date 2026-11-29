@@ -4,7 +4,7 @@ import BaseDialog, { ConfirmDialog } from '../shared/BaseDialog';
 import { frameAttributes } from '../shared/frame';
 import { href, paths } from '../paths';
 import gameContext from '../shared/gameContext';
-import { act } from '@fatlard1993/web-game-framework/client';
+import { act } from '@vanilla-bean/web-game-framework/client';
 import { exitGame } from '../api';
 import Notify from '../shared/Notify';
 import { Card, cardEdge } from '../shared/Card';

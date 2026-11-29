@@ -1,5 +1,5 @@
 import { Select } from '@vanilla-bean/components';
-import { Create as BaseCreate } from '@fatlard1993/web-game-framework/ui/GameRoom';
+import { Create as BaseCreate } from '@vanilla-bean/web-game-framework/ui/GameRoom';
 
 import { worlds } from '../constants';
 import { contractName } from '../utils';

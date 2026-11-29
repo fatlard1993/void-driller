@@ -1,8 +1,8 @@
 import { Button, EmptyState, styled } from '@vanilla-bean/components';
 
-import { enterGame } from '@fatlard1993/web-game-framework/client';
-import { View } from '@fatlard1993/web-game-framework/ui/layout';
-import { ExitDialog } from '@fatlard1993/web-game-framework/ui/GameRoom';
+import { enterGame } from '@vanilla-bean/web-game-framework/client';
+import { View } from '@vanilla-bean/web-game-framework/ui/layout';
+import { ExitDialog } from '@vanilla-bean/web-game-framework/ui/GameRoom';
 import gameContext, { teardownGame } from '../shared/gameContext';
 import { releaseInputOnClose } from '../shared/BaseDialog';
 import { frameAttributes, frameCorner, frameDialogStyles } from '../shared/frame';

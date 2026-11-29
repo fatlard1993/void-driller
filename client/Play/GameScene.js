@@ -6,7 +6,7 @@ import gameContext from '../shared/gameContext';
 import { frameAttributes, frameStyles } from '../shared/frame';
 import { drills, vehicles } from '../../constants';
 import { gameLog, clientLog } from '../../utils/logger.js';
-import { act } from '@fatlard1993/web-game-framework/client';
+import { act } from '@vanilla-bean/web-game-framework/client';
 import MusicManager from '../shared/MusicManager.js';
 import musicConfig from '../shared/musicConfig.js';
 import { Ground, Item, Mineral, Spaceco, Drill, Lava, Gas, Player, ScreenLayer } from './GameObjects';

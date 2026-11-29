@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { theme } from '@vanilla-bean/components';
 
-import QRCode from '@fatlard1993/web-game-framework/ui/QRCode';
+import QRCode from '@vanilla-bean/web-game-framework/ui/QRCode';
 import gameContext from '../shared/gameContext';
 import { Ground, Item, Spaceco, Drill, Lava, Gas, ScreenLayer } from '../Play/GameObjects';
 import { createAlien } from '../Play/GameObjects/aliens';

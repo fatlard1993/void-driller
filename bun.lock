@@ -5,8 +5,8 @@
     "": {
       "name": "void-driller",
       "dependencies": {
-        "@fatlard1993/web-game-framework": "github:fatlard1993/web-game-framework#b640ec9",
-        "@vanilla-bean/components": "^7.9.0",
+        "@vanilla-bean/components": "^7.10.0",
+        "@vanilla-bean/web-game-framework": "^0.2.2",
         "argi-cli": "^1.0.0",
         "augmented-ui": "^2.0.0",
         "emoji-js": "^3.9.0",
@@ -77,8 +77,6 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@fatlard1993/web-game-framework": ["@fatlard1993/web-game-framework@github:fatlard1993/web-game-framework#b640ec9", { "dependencies": { "lowdb": "^7.0.1", "nanoid": "^6.0.2", "qrcode": "^1.5.4" }, "peerDependencies": { "@vanilla-bean/components": "^7.0.0" }, "hasInstallScript": true, "bin": { "new-game": "./bin/new-game.js" } }, "fatlard1993-web-game-framework-b640ec9", "sha512-59W17UMfb884n2Pi8kC3y/aKIwIFSPngLpVtWLJR43B2m8wjq7HmtJJRSDyZK/wVlsmzCnRU5E630srbNdl4Sg=="],
-
     "@fontsource-variable/kode-mono": ["@fontsource-variable/kode-mono@5.3.0", "", {}, "sha512-U5nNDAkv9c5jgMnom649alsS3CxlSsPM5SKSfpnWuUNDV65keYVCIZWnxf9/mFJZg6SWussoHQ6D4t//l9grQw=="],
 
     "@fortawesome/fontawesome-free": ["@fortawesome/fontawesome-free@7.3.1", "", {}, "sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg=="],
@@ -141,11 +139,13 @@
 
     "@typescript-eslint/visitor-keys": ["@typescript-eslint/visitor-keys@8.72.2", "", { "dependencies": { "@typescript-eslint/types": "8.72.2", "eslint-visitor-keys": "^5.0.0" } }, "sha512-NAGrjn0Pitjqzq/GkgMC4kBYm233PQ8GffyQ9+kTA3AlNQYEzOf25EIM02BAHZv5FRJSpHpJk+OGUxVkOB93GQ=="],
 
-    "@vanilla-bean/components": ["@vanilla-bean/components@7.9.0", "", { "dependencies": { "@ctrl/tinycolor": "^4.3.1", "@fontsource-variable/kode-mono": "^5.3.0", "@fortawesome/fontawesome-free": "^7.3.1", "@vanilla-bean/hypertether": "^1.2.2", "@vanilla-bean/oxject": "^1.0.0", "nanoid": "^6.0.2" }, "peerDependencies": { "@eslint/compat": "^2.1.0", "@eslint/js": "^10.0.1", "@happy-dom/global-registrator": "^21.0.4", "@testing-library/jest-dom": "^6.9.1 || ^7.0.1", "emoji-js": "^3.9.0", "eslint": "^10.7.0", "eslint-plugin-compat": "^7.0.2", "eslint-plugin-import": "^2.32.0", "eslint-plugin-jsdoc": "^63.0.13 || ^65.0.0", "eslint-plugin-spellcheck": "0.0.20", "eslint-plugin-testing-library": "^7.16.2", "eslint-plugin-write-good-comments": "^0.2.0", "globals": "^17.7.0", "happy-dom": "^21.0.4", "lowdb": "^7.0.1", "marked": ">=18" }, "optionalPeers": ["@eslint/compat", "@eslint/js", "@happy-dom/global-registrator", "@testing-library/jest-dom", "emoji-js", "eslint", "eslint-plugin-compat", "eslint-plugin-import", "eslint-plugin-jsdoc", "eslint-plugin-spellcheck", "eslint-plugin-testing-library", "eslint-plugin-write-good-comments", "globals", "happy-dom", "lowdb", "marked"], "bin": { "vbc-build": "app/buildCli.js", "vbc-service": "app/serviceCli.js" } }, "sha512-crxl8GelXkEhqVWUuqkvWYtwqypQ+aN9apCa84O2YxO8yvKyE0bOVReV1uqU1R4kdZ/80biB1Y719LBhEDdksA=="],
+    "@vanilla-bean/components": ["@vanilla-bean/components@7.11.0", "", { "dependencies": { "@ctrl/tinycolor": "^4.3.1", "@fontsource-variable/kode-mono": "^5.3.0", "@fortawesome/fontawesome-free": "^7.3.1", "@vanilla-bean/hypertether": "^1.2.2", "@vanilla-bean/oxject": "^1.0.0", "nanoid": "^6.0.2" }, "peerDependencies": { "@eslint/compat": "^2.1.0", "@eslint/js": "^10.0.1", "@happy-dom/global-registrator": "^21.0.4", "@testing-library/jest-dom": "^6.9.1 || ^7.0.1", "emoji-js": "^3.9.0", "eslint": "^10.7.0", "eslint-plugin-compat": "^7.0.2", "eslint-plugin-import": "^2.32.0", "eslint-plugin-jsdoc": "^63.0.13 || ^65.0.0", "eslint-plugin-spellcheck": "0.0.20", "eslint-plugin-testing-library": "^7.16.2", "eslint-plugin-write-good-comments": "^0.2.0", "globals": "^17.7.0", "happy-dom": "^21.0.4", "lowdb": "^7.0.1", "marked": ">=18" }, "optionalPeers": ["@eslint/compat", "@eslint/js", "@happy-dom/global-registrator", "@testing-library/jest-dom", "emoji-js", "eslint", "eslint-plugin-compat", "eslint-plugin-import", "eslint-plugin-jsdoc", "eslint-plugin-spellcheck", "eslint-plugin-testing-library", "eslint-plugin-write-good-comments", "globals", "happy-dom", "lowdb", "marked"], "bin": { "vbc-build": "app/buildCli.js", "vbc-service": "app/serviceCli.js" } }, "sha512-AQsm0lHBRQAF01fPPrq/y82rK9Wh/oEDkjZJ6cAnN3u5S2GYcb7BxlVNfvfWDiOm4q1K4srCigUkZUJDES0bww=="],
 
     "@vanilla-bean/hypertether": ["@vanilla-bean/hypertether@1.2.2", "", {}, "sha512-hg7k4jsR77f8SKY25M00ZtqL9lUQ6XPrlmh9NnaWLbLpYTczpfrHr81hg8Wfnkeuw9dLku7lQdzuTBzP66sNrg=="],
 
     "@vanilla-bean/oxject": ["@vanilla-bean/oxject@1.0.0", "", {}, "sha512-/VusT7+8r61Q8Q6cN0HWGhkpdTr1q0hYu/i9U8glU3nw2fp9CCb071f46nlI/DOsq/BAI1gXEdD8JvS49HS+mg=="],
+
+    "@vanilla-bean/web-game-framework": ["@vanilla-bean/web-game-framework@0.2.2", "", { "dependencies": { "lowdb": "^7.0.1", "nanoid": "^6.0.2", "qrcode": "^1.5.4" }, "peerDependencies": { "@vanilla-bean/components": "^7.10.0" }, "bin": { "new-game": "bin/new-game.js", "rename-game": "bin/rename-game.js", "upgrade-game": "bin/upgrade-game.js" } }, "sha512-dBbCsPteQ3R/213i4PrT/DdtUd7ZKnQ+itGl9RtzgjfiXSzEjOVQLMhJ/64X/zMn14SNDmTyWv/LbeQDx/4P8g=="],
 
     "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
 

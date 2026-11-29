@@ -1,6 +1,6 @@
 import { Link, styled, theme } from '@vanilla-bean/components';
 
-import { View } from '@fatlard1993/web-game-framework/ui/layout';
+import { View } from '@vanilla-bean/web-game-framework/ui/layout';
 import { LevelEditor } from './DevTools/LevelEditor';
 import { href, paths } from './paths';
 

@@ -16,7 +16,7 @@ import {
 } from '@vanilla-bean/components';
 
 import { MineralImage, ItemImage } from '../shared/SpriteSheetImage';
-import { act } from '@fatlard1993/web-game-framework/client';
+import { act } from '@vanilla-bean/web-game-framework/client';
 import BaseDialog from '../shared/BaseDialog';
 import { subPanelOptions } from '../shared/frame';
 import gameContext from '../shared/gameContext';

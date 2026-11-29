@@ -5,7 +5,7 @@ import Phaser from 'phaser';
 import { gridToPxPosition, getSurroundingRadius } from '../../../utils';
 import gameContext from '../../shared/gameContext';
 import TradeDialog from '../TradeDialog';
-import { act } from '@fatlard1993/web-game-framework/client';
+import { act } from '@vanilla-bean/web-game-framework/client';
 import { Drill } from './Drill';
 import { TradeTag } from './TradeTag';
 

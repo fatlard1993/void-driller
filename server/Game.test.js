@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { Game as BaseGame } from '@fatlard1993/web-game-framework';
+import { Game as BaseGame } from '@vanilla-bean/web-game-framework';
 
 import { playerAchievements, spacecoAchievements } from '../constants/index.js';
 import { setVerbosity } from '../utils/logger.js';

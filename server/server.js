@@ -5,7 +5,7 @@ import path from 'path';
 
 import Argi from 'argi-cli';
 
-import { Server } from '@fatlard1993/web-game-framework';
+import { Server } from '@vanilla-bean/web-game-framework';
 import { serverLog, setVerbosity } from '../utils/logger.js';
 
 import { handleDevCommand } from './devConsole.js';

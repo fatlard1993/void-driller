@@ -1,8 +1,8 @@
 import { theme, writeStorage } from '@vanilla-bean/components';
 import Phaser from 'phaser';
 
-import { act } from '@fatlard1993/web-game-framework/client';
-import socket from '@fatlard1993/web-game-framework/client/socket';
+import { act } from '@vanilla-bean/web-game-framework/client';
+import socket from '@vanilla-bean/web-game-framework/client/socket';
 import {
 	gridToPxPosition,
 	moveHasSupport,

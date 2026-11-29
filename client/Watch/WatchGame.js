@@ -1,7 +1,7 @@
 import { styled } from '@vanilla-bean/components';
 import Phaser from 'phaser';
 
-import socket from '@fatlard1993/web-game-framework/client/socket';
+import socket from '@vanilla-bean/web-game-framework/client/socket';
 
 import gameContext, { teardownGame } from '../shared/gameContext';
 import { refetchGame } from '../Play/reconcile';

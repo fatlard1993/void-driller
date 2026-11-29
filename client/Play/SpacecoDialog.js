@@ -29,7 +29,7 @@ import { CardGrid } from '../shared/CardGrid';
 import { DescriptionText } from '../shared/DescriptionText';
 import PriceDisplay from '../shared/PriceDisplay';
 import { SubPanel } from '../shared/frame';
-import { act } from '@fatlard1993/web-game-framework/client';
+import { act } from '@vanilla-bean/web-game-framework/client';
 import {
 	getScaledServiceCosts,
 	getScaledItemPrice,

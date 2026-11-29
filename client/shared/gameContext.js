@@ -1,5 +1,5 @@
 // ./client/shared/gameContext.js
-import { gameContext } from '@fatlard1993/web-game-framework/client';
+import { gameContext } from '@vanilla-bean/web-game-framework/client';
 import { readStorage } from '@vanilla-bean/components/utils';
 
 gameContext.achievementQueue = [];

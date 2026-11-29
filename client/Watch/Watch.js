@@ -1,6 +1,6 @@
 import { EmptyState, Link } from '@vanilla-bean/components';
-import { enterGame } from '@fatlard1993/web-game-framework/client';
-import { View } from '@fatlard1993/web-game-framework/ui/layout';
+import { enterGame } from '@vanilla-bean/web-game-framework/client';
+import { View } from '@vanilla-bean/web-game-framework/ui/layout';
 import gameContext from '../shared/gameContext';
 import { applyView, leave } from '../Play/reconcile';
 import { href, paths } from '../paths';

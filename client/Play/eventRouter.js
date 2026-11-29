@@ -8,7 +8,7 @@ import {
 	createClientEventRouter,
 	createValidationMiddleware,
 	createLoggingMiddleware,
-} from '@fatlard1993/web-game-framework/client';
+} from '@vanilla-bean/web-game-framework/client';
 import { randInt } from '@vanilla-bean/components';
 
 import gameContext from '../shared/gameContext';

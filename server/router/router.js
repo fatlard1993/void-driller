@@ -1,4 +1,4 @@
-import { basicGameRoutes } from '@fatlard1993/web-game-framework';
+import { basicGameRoutes } from '@vanilla-bean/web-game-framework';
 import { serverLog } from '../../utils/logger.js';
 
 import devToolsRoutes from './devTools';

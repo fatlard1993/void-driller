@@ -42,8 +42,8 @@
 	},
 	"homepage": "https://github.com/fatlard1993/void-driller#readme",
 	"dependencies": {
-		"@fatlard1993/web-game-framework": "github:fatlard1993/web-game-framework#b640ec9",
-		"@vanilla-bean/components": "^7.9.0",
+		"@vanilla-bean/components": "^7.10.0",
+		"@vanilla-bean/web-game-framework": "^0.2.2",
 		"argi-cli": "^1.0.0",
 		"augmented-ui": "^2.0.0",
 		"emoji-js": "^3.9.0",
@@ -68,5 +68,10 @@
 		"globals": "^17.14.0",
 		"happy-dom": "^21.0.4",
 		"prettier": "^3.10.1"
+	},
+	"webGame": {
+		"title": "Void Driller: Mine the Void",
+		"entry": "server.js",
+		"portVia": "env"
 	}
 }

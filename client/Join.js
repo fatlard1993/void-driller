@@ -1,4 +1,4 @@
-import { Join as BaseJoin } from '@fatlard1993/web-game-framework/ui/GameRoom';
+import { Join as BaseJoin } from '@vanilla-bean/web-game-framework/ui/GameRoom';
 
 import { playerName } from '../utils';
 import { ConsoleContainer } from './shared/ConsoleContainer.js';
