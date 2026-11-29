@@ -71,7 +71,9 @@
 	},
 	"webGame": {
 		"title": "Void Driller: Mine the Void",
-		"entry": "server.js",
-		"portVia": "env"
+		"entry": "server/index.js",
+		"portVia": "flag",
+		"port": 1040,
+		"database": "~/.void-driller.json"
 	}
 }
