@@ -1536,7 +1536,7 @@ export default class Game extends BaseGame {
 			this.players.update(playerId, _ => ({ ..._, ...updates }));
 			this.broadcast('useItem', { playerId, updates, item, bombPosition: position });
 
-			setTimeout(() => explode({ game: this, position, radius: 3, playerId }), 3000);
+			this.after(3000, () => explode({ game: this, position, radius: 3, playerId }));
 		} else if (item === 'remote_charge') {
 			place(item);
 			updates.items[`detonator_${position.x}_${position.y}`] = 1;
@@ -1566,7 +1566,7 @@ export default class Game extends BaseGame {
 			this.players.update(playerId, _ => ({ ..._, ...updates }));
 			this.broadcast('useItem', { playerId, updates, item, bombPosition: position });
 
-			setTimeout(() => this.implode({ position, radius: 4, playerId, implosionType: 'gravity' }), 2000);
+			this.after(2000, () => this.implode({ position, radius: 4, playerId, implosionType: 'gravity' }));
 		} else if (item === 'void_implosion') {
 			place(item);
 			updates.items[`void_detonator_${position.x}_${position.y}`] = 1;
@@ -1641,7 +1641,7 @@ export default class Game extends BaseGame {
 				cell.items.forEach(item => {
 					if ((item.name.includes('charge') || item.name === 'oil') && !(x === position.x && y === position.y)) {
 						// Small delay for chain reaction visual effect
-						setTimeout(() => {
+						this.after(200, () => {
 							if (item.name === 'gravity_charge') {
 								this.implode({
 									position: { x, y },
@@ -1660,7 +1660,7 @@ export default class Game extends BaseGame {
 								// Use consistent explode function for chain reactions
 								explode({ game: this, position: { x, y }, radius: 3, playerId });
 							}
-						}, 200);
+						});
 					}
 				});
 
@@ -2184,13 +2184,13 @@ export default class Game extends BaseGame {
 					this.hurtPlayers({ position: { x, y }, damage: 3 });
 				}
 			} else if (!consumedPosition && hazards.some(hazard => hazard.type === 'gas')) {
-				setTimeout(() => {
+				this.after(500, () => {
 					this.dissipateGas({
 						x,
 						y,
 						consumedPositions,
 					});
-				}, 500);
+				});
 			}
 		});
 
@@ -2206,9 +2206,9 @@ export default class Game extends BaseGame {
 			addedGas.forEach(gas => {
 				consumedPositions.push({ x: gas.x, y: gas.y });
 
-				setTimeout(() => {
+				this.after(500, () => {
 					this.dissipateGas({ ...gas, consumedPositions });
-				}, 500);
+				});
 			});
 		}
 
@@ -2257,9 +2257,9 @@ export default class Game extends BaseGame {
 					this.hurtPlayers({ position: { x, y }, damage: 3 });
 				}
 			} else if (!consumedPosition && hazards.some(hazard => hazard.type === 'lava')) {
-				setTimeout(() => {
+				this.after(500, () => {
 					this.spillLava({ x, y, consumedPositions });
-				}, 500);
+				});
 			}
 		});
 
@@ -2279,9 +2279,9 @@ export default class Game extends BaseGame {
 			addedLava.forEach(lava => {
 				consumedPositions.push({ x: lava.x, y: lava.y });
 
-				setTimeout(() => {
+				this.after(500, () => {
 					this.spillLava({ ...lava, consumedPositions });
-				}, 500);
+				});
 			});
 		}
 
@@ -2423,7 +2423,7 @@ export default class Game extends BaseGame {
 						this.checkSpacecoHazardDamage();
 					}
 					// Trigger lava spreading
-					setTimeout(() => this.spillLava(spawnPosition), 100);
+					this.after(100, () => this.spillLava(spawnPosition));
 				} else if (spawnTarget === 'gas') {
 					cell.hazards.push({ type: 'gas' });
 					// Check if SpaceCo is at this position and take hazard damage
@@ -2435,7 +2435,7 @@ export default class Game extends BaseGame {
 						this.checkSpacecoHazardDamage();
 					}
 					// Trigger gas spreading
-					setTimeout(() => this.dissipateGas(spawnPosition), 100);
+					this.after(100, () => this.dissipateGas(spawnPosition));
 				}
 				break;
 
@@ -2958,13 +2958,13 @@ export default class Game extends BaseGame {
 	}
 
 	scheduleNextAction(name, position, delay, continueChance) {
-		setTimeout(() => {
+		this.after(delay, () => {
 			if (chance(continueChance)) {
 				this.alien_wake({ name, ...position });
 			} else {
 				this.broadcast('alien_sleep', { name, position });
 			}
-		}, delay);
+		});
 	}
 
 	spacecoFall(falling = false) {
@@ -3073,7 +3073,7 @@ export default class Game extends BaseGame {
 				});
 
 				// Trigger gas spreading after a short delay
-				setTimeout(() => this.dissipateGas(position), 500);
+				this.after(500, () => this.dissipateGas(position));
 			}
 		}
 
@@ -3090,7 +3090,7 @@ export default class Game extends BaseGame {
 				});
 
 				// Explosion after a brief delay
-				setTimeout(() => {
+				this.after(600, () => {
 					// Create small explosion (radius 1)
 					const explosionRadius = 1;
 
@@ -3104,7 +3104,7 @@ export default class Game extends BaseGame {
 
 					// Use existing explosion effect system
 					explode({ game: this, position, radius: explosionRadius, playerId });
-				}, 600); // Delay for tension buildup
+				}); // Delay for tension buildup
 			}
 		}
 
@@ -3403,9 +3403,9 @@ export default class Game extends BaseGame {
 
 	// The game was deleted (dispose has dropped its pending save): paths stop, and the timers that outlive it (aliens,
 	// spreading hazards, fuses) can no longer broadcast a game that's gone
+	// Gone: each rig's movement stops. The framework stops the game's delays (after) and its broadcasts with it.
 	onDispose() {
 		this.players.forEach((player, id) => this.stopMovement(id));
-		this.broadcast = () => {};
 	}
 
 	// The rig stops where it is, out of fuel or out of health, and everyone hears why

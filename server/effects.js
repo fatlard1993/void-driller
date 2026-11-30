@@ -48,21 +48,21 @@ export const explode = ({ game, position, radius, playerId = null }) => {
 
 	// Check for additional players who lost wheel support due to explosion (multiple times with delays)
 	game.checkForPlayerFalls();
-	setTimeout(() => game.checkForPlayerFalls(), 100);
-	setTimeout(() => game.checkForPlayerFalls(), 300);
+	game.after(100, () => game.checkForPlayerFalls());
+	game.after(300, () => game.checkForPlayerFalls());
 
 	// Check for lava adjacent to explosion area that should spill into newly opened spaces
 	getSurroundingRadius(position, radius + 1).forEach(({ x, y }) => {
 		const cell = game.world.grid[x]?.[y];
 		if (cell?.hazards?.some(h => h.type === 'lava')) {
 			// Trigger lava spilling from this position
-			setTimeout(() => game.spillLava({ x, y }), 200);
+			game.after(200, () => game.spillLava({ x, y }));
 		}
 	});
 
 	// Trigger chain reactions with delay for visual effect
 	chainReactions.forEach(({ x, y, item }) => {
-		setTimeout(() => {
+		game.after(200, () => {
 			// Only explode if the position still exists and is valid
 			if (game.world.grid[x]?.[y]) {
 				if (item === 'gravity_charge') {
@@ -85,7 +85,7 @@ export const explode = ({ game, position, radius, playerId = null }) => {
 					explode({ game, position: { x, y }, radius: 3, playerId });
 				}
 			}
-		}, 200);
+		});
 	});
 };
 
@@ -125,7 +125,7 @@ export const implode = ({ game, position, radius, playerId, implosionType = 'gra
 				const isImplosive = ['gravity_charge', 'void_implosion'].includes(item.name);
 
 				if ((isFuel || isExplosive || isImplosive) && !(x === position.x && y === position.y)) {
-					setTimeout(() => {
+					game.after(200, () => {
 						if (item.name === 'gravity_charge') {
 							implode({ game, position: { x, y }, radius: 4, playerId, implosionType: 'gravity' });
 						} else if (item.name === 'void_implosion') {
@@ -134,7 +134,7 @@ export const implode = ({ game, position, radius, playerId, implosionType = 'gra
 							// Standard explosion for fuel and explosive items
 							explode({ game, position: { x, y }, radius: 3, playerId });
 						}
-					}, 200);
+					});
 				}
 			});
 
@@ -187,6 +187,6 @@ export const implode = ({ game, position, radius, playerId, implosionType = 'gra
 
 	// Check for additional players who lost wheel support due to implosion (multiple times with delays)
 	game.checkForPlayerFalls();
-	setTimeout(() => game.checkForPlayerFalls(), 100);
-	setTimeout(() => game.checkForPlayerFalls(), 300);
+	game.after(100, () => game.checkForPlayerFalls());
+	game.after(300, () => game.checkForPlayerFalls());
 };
