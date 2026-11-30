@@ -6,7 +6,7 @@
       "name": "void-driller",
       "dependencies": {
         "@vanilla-bean/components": "^7.10.0",
-        "@vanilla-bean/web-game-framework": "^0.2.2",
+        "@vanilla-bean/web-game-framework": "^0.2.6",
         "argi-cli": "^1.0.0",
         "augmented-ui": "^2.0.0",
         "emoji-js": "^3.9.0",
@@ -145,7 +145,7 @@
 
     "@vanilla-bean/oxject": ["@vanilla-bean/oxject@1.0.0", "", {}, "sha512-/VusT7+8r61Q8Q6cN0HWGhkpdTr1q0hYu/i9U8glU3nw2fp9CCb071f46nlI/DOsq/BAI1gXEdD8JvS49HS+mg=="],
 
-    "@vanilla-bean/web-game-framework": ["@vanilla-bean/web-game-framework@0.2.2", "", { "dependencies": { "lowdb": "^7.0.1", "nanoid": "^6.0.2", "qrcode": "^1.5.4" }, "peerDependencies": { "@vanilla-bean/components": "^7.10.0" }, "bin": { "new-game": "bin/new-game.js", "rename-game": "bin/rename-game.js", "upgrade-game": "bin/upgrade-game.js" } }, "sha512-dBbCsPteQ3R/213i4PrT/DdtUd7ZKnQ+itGl9RtzgjfiXSzEjOVQLMhJ/64X/zMn14SNDmTyWv/LbeQDx/4P8g=="],
+    "@vanilla-bean/web-game-framework": ["@vanilla-bean/web-game-framework@0.2.6", "", { "dependencies": { "lowdb": "^7.0.1", "nanoid": "^6.0.2", "qrcode": "^1.5.4" }, "peerDependencies": { "@vanilla-bean/components": "^7.10.0" }, "bin": { "new-game": "bin/new-game.js", "rename-game": "bin/rename-game.js", "upgrade-game": "bin/upgrade-game.js" } }, "sha512-CxORE/ydx/H4EnP6wJz1vEU9cTC6F6uc47KmUbf3r3hGLiETWMsObbCB3LcjFc5l8pkbrcI74uBKal/vuARcLg=="],
 
     "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
 

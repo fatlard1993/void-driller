@@ -43,7 +43,7 @@
 	"homepage": "https://github.com/fatlard1993/void-driller#readme",
 	"dependencies": {
 		"@vanilla-bean/components": "^7.10.0",
-		"@vanilla-bean/web-game-framework": "^0.2.2",
+		"@vanilla-bean/web-game-framework": "^0.2.6",
 		"argi-cli": "^1.0.0",
 		"augmented-ui": "^2.0.0",
 		"emoji-js": "^3.9.0",
