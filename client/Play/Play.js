@@ -11,15 +11,11 @@ import Game from './Game';
 import ConsoleDialog from './ConsoleDialog';
 import { applyView, leave } from './reconcile';
 
-// Aborting says so first, so the view that drops this player isn't taken for being dropped
-class AbortDialog extends (styled(ExitDialog)`
+// The framework's exit dialog, in the frame: aborting says so first (its beforeExit), so the view that drops this player
+// isn't taken for being dropped
+const AbortDialog = styled(ExitDialog)`
 	${frameDialogStyles(frameCorner.small)}
-`) {
-	async exit() {
-		this.options.beforeExit?.();
-		await super.exit();
-	}
-}
+`;
 
 export default class Play extends View {
 	static schema = {
@@ -44,8 +40,6 @@ export default class Play extends View {
 										header: 'Abort this contract?',
 										intent: 'danger',
 										confirmLabel: 'Abort contract',
-										// The framework's Cancel isn't marked as the cancel, so the danger color would take it too
-										buttons: [{ textContent: 'Cancel', 'data-action': 'cancel' }, 'Abort contract'],
 										label:
 											'Terminating this drilling contract will remove you from the operation.\nThis action cannot be undone. Are you sure you want to proceed?',
 										beforeExit: () => (gameContext.exiting = true),
