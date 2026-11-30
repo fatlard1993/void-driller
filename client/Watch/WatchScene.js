@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { theme } from '@vanilla-bean/components';
 
+import { joinUrl } from '@vanilla-bean/web-game-framework/client';
 import QRCode from '@vanilla-bean/web-game-framework/ui/QRCode';
 import gameContext from '../shared/gameContext';
 import { Ground, Item, Spaceco, Drill, Lava, Gas, ScreenLayer } from '../Play/GameObjects';
@@ -468,8 +469,9 @@ export default class WatchScene extends Phaser.Scene {
 		shipWrapper.appendChild(shipImg);
 		document.body.appendChild(shipWrapper);
 
-		// Create DOM-based QR code container
-		const joinUrl = `${window.location.origin}${href(paths.join, { gameId: gameContext.gameId })}`;
+		// Create DOM-based QR code container: this page's address at first, then the one a phone on the network can open
+		// (the framework's joinUrl: never localhost)
+		const here = `${window.location.origin}/${href(paths.join, { gameId: gameContext.gameId })}`;
 
 		const qrWrapper = document.createElement('div');
 		qrWrapper.style.cssText = `
@@ -492,7 +494,7 @@ export default class WatchScene extends Phaser.Scene {
 		`;
 
 		const qrCode = new QRCode({
-			src: joinUrl,
+			src: here,
 			qrCodeConfig: {
 				width: qrSize,
 				margin: 0,
@@ -500,6 +502,7 @@ export default class WatchScene extends Phaser.Scene {
 		});
 
 		qrWrapper.appendChild(qrCode.elem);
+		joinUrl(gameContext.gameId).then(address => (qrCode.options.src = address));
 		document.body.appendChild(qrWrapper);
 
 		// Trigger QR code rendering
