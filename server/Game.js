@@ -227,15 +227,10 @@ export default class Game extends BaseGame {
 		return true;
 	}
 
-	broadcast(key, data) {
-		// Validate broadcast data before sending
-		if (!this.validateBroadcastData(key, data)) {
-			gameLog.error('Skipping invalid broadcast', { broadcastKey: key, data });
-			return;
-		}
-
-		// Use safe broadcast method from parent class
-		super.broadcast(key, data);
+	// After each broadcast has gone out (the framework's hook; validateBroadcastData has turned away a malformed one
+	// already): the achievements it earns, a player's and the outpost's. An achievement's own broadcast earns none.
+	afterBroadcast(key, data) {
+		if (key === 'achievement' || key === 'spacecoAchievement') return;
 
 		const playerIds = data.playerIds ?? [data.playerId ?? data.player?.id ?? data.triggeringPlayerId].filter(Boolean);
 
@@ -291,7 +286,7 @@ export default class Game extends BaseGame {
 
 				this.players.set(playerId, updatedPlayer);
 
-				super.broadcast('achievement', {
+				this.broadcast('achievement', {
 					playerId,
 					achievement,
 					player: (({ achievements, xp, credits, items, fuel, health }) => ({
@@ -324,8 +319,7 @@ export default class Game extends BaseGame {
 					});
 				}
 
-				// Use safe broadcast method
-				super.broadcast('spacecoAchievement', {
+				this.broadcast('spacecoAchievement', {
 					achievement,
 					spaceco: {
 						achievements: this.world.spaceco.achievements,

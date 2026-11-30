@@ -128,6 +128,24 @@ describe('Game', () => {
 		expect(sent.some(({ update }) => update === 'spacecoRescue')).toBe(true);
 	});
 
+	test("a broadcast that earns an achievement awards it once, after it's gone out, and says so", () => {
+		const sent = [];
+		const server = { games: {}, url: 'http://test', logger: quiet, socketBroadcast: data => sent.push(data) };
+		const game = new Game({ server, logger: quiet, worldName: 'L1: Training Shallows' });
+		const { id } = game.addPlayer('Unlucky');
+		const xp = game.players.get(id).xp;
+
+		game.broadcast('playerMovementInterrupted', { playerId: id, reason: 'no_health' });
+		game.broadcast('playerMovementInterrupted', { playerId: id, reason: 'no_health' });
+
+		const earned = sent.filter(({ update }) => update === 'achievement');
+
+		expect(earned).toHaveLength(1);
+		expect(earned[0].achievement.name).toBe('Learning the Hard Way');
+		expect(game.players.get(id).xp).toBe(xp + 20);
+		game.dispose();
+	});
+
 	test('the exit flush lands the pending save, and a deleted game stops every path and goes quiet', () => {
 		const writes = [];
 		const sent = [];
