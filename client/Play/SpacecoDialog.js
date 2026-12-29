@@ -31,7 +31,10 @@ import PriceDisplay from '../shared/PriceDisplay';
 import { SubPanel } from '../shared/frame';
 import { act } from '@vanilla-bean/web-game-framework/client';
 import {
+	getItemResalePrice,
+	getMineralPrice,
 	getScaledServiceCosts,
+	getServicePrice,
 	getScaledItemPrice,
 	getScaledTransportCost,
 	formatSpacecoAchievementRewards,
@@ -566,8 +569,8 @@ export default class SpacecoDialog extends (styled(BaseDialog)`
 				const { hull = {} } = gameContext.serverState.world.spaceco;
 				const baseValue = minerals[name].value;
 
-				const dirtyUnitPrice = Math.floor(Math.max(0, baseValue / 2 - (hull[name] || 0) / 1000));
-				const pureUnitPrice = Math.floor(Math.max(0, baseValue - (hull[`mineral_${name}`] || 0) / 1000));
+				const dirtyUnitPrice = getMineralPrice(baseValue, false, hull[name]);
+				const pureUnitPrice = getMineralPrice(baseValue, true, hull[`mineral_${name}`]);
 				const dirtyPrice = dirtyCount ? dirtyUnitPrice * dirtyCount : 0;
 				const purePrice = pureCount ? pureUnitPrice * pureCount : 0;
 
@@ -1152,7 +1155,7 @@ export default class SpacecoDialog extends (styled(BaseDialog)`
 		const pricePerLiter = serviceCosts.fuelPricePerUnit[engineConfig.fuelType];
 
 		const neededFuel = player.maxFuel - player.fuel;
-		const cost = Math.floor(neededFuel * pricePerLiter);
+		const cost = getServicePrice(neededFuel, pricePerLiter);
 
 		if (neededFuel < 0.01) {
 			new EmptyState({ appendTo: this._menuBody, icon: 'gas-pump', title: 'Tank is full' });
@@ -1219,7 +1222,7 @@ export default class SpacecoDialog extends (styled(BaseDialog)`
 
 		const { repairCostPerHealthPoint } = getScaledServiceCosts(gameContext.serverState.world.spaceco.xp);
 		const neededHealth = player.maxHealth - player.health;
-		const cost = Math.floor(neededHealth * repairCostPerHealthPoint);
+		const cost = getServicePrice(neededHealth, repairCostPerHealthPoint);
 
 		if (neededHealth < 0.01) {
 			new Elem({ tag: 'p', content: `You're in good shape`, appendTo: playerRepairs });
@@ -1461,9 +1464,9 @@ export default class SpacecoDialog extends (styled(BaseDialog)`
 				}
 
 				// Calculate sell price (70% of current market value)
-				const currentMarketPrice =
-					sellable && getScaledItemPrice(itemConfig.price, gameContext.serverState.world.spaceco.xp);
-				const sellPrice = Math.floor(currentMarketPrice * 0.7);
+				const { xp } = gameContext.serverState.world.spaceco;
+				const currentMarketPrice = sellable && getScaledItemPrice(itemConfig.price, xp);
+				const sellPrice = sellable && getItemResalePrice(itemConfig.price, xp);
 
 				return [
 					new Card({

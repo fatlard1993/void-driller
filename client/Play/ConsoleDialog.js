@@ -34,7 +34,7 @@ import { inventoryItem, itemUseBlocker } from '../shared/inventoryItem';
 import Notify from '../shared/Notify';
 import PriceDisplay from '../shared/PriceDisplay';
 import { loadDoc } from '../shared/loadDoc';
-import { formatPlayerAchievementRewards, getScaledServiceCosts, stepFuelCost } from '../../utils';
+import { formatPlayerAchievementRewards, getMineralPrice, getScaledServiceCosts, stepFuelCost } from '../../utils';
 import audioPlayer from '../shared/AudioPlayer';
 import { SubPanel, subPanelOptions } from '../shared/frame';
 import {
@@ -528,8 +528,8 @@ export default class ConsoleDialog extends (styled(BaseDialog)`
 				const { hull = {} } = gameContext.serverState.world.spaceco;
 				const baseValue = minerals[name].value;
 
-				const dirtyUnitPrice = Math.floor(Math.max(0, baseValue / 2 - (hull[name] || 0) / 1000));
-				const pureUnitPrice = Math.floor(Math.max(0, baseValue - (hull[`mineral_${name}`] || 0) / 1000));
+				const dirtyUnitPrice = getMineralPrice(baseValue, false, hull[name]);
+				const pureUnitPrice = getMineralPrice(baseValue, true, hull[`mineral_${name}`]);
 				const dirtyPrice = dirtyCount ? dirtyUnitPrice * dirtyCount : 0;
 				const purePrice = pureCount ? pureUnitPrice * pureCount : 0;
 

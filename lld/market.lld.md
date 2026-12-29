@@ -4,14 +4,14 @@
 
 **companion:** `lld/contract.js`
 
-SpaceCo is the only shop, and its prices move in two ways. What it pays for a mineral falls with how much of it the contract has sold. What it charges for items, services and transport rises with its own growth, which every sale adds to. The page shows a price before it's paid, so both sides work prices out the same way.
+SpaceCo is the only shop, and its prices move in two ways. What it pays for a mineral falls with how much of it the contract has sold. What it charges for items, services and transport rises with its own growth, which every sale adds to; a vehicle, drill, engine or part stays at its listed price. The page shows a price before it's paid, so both sides work prices out the same way.
 
 `Subject` is the game. The rig is beside the outpost, which has no market share yet, unless the claim says otherwise.
 
 ## Selling ore
 
-- a load is sold whole at the price it opened at, and it's the next load that fetches a credit less for each thousand sold
-  - new _Companion({ Game: Subject, at: [0, 1], rig: { hull: { black: 2000 } } }) captures contract then contract.game.spacecoSell("me") then contract.me.credits captures first then contract.game.players.update("me", me => ({ ...me, hull: { black: 1 } })) then contract.game.spacecoSell("me") -> first === 42000 && contract.me.credits - first === 19
+- a load is sold whole at the price it opened at, and it's the next load that fetches a credit less for each whole thousand sold
+  - new _Companion({ Game: Subject, at: [0, 1], rig: { hull: { black: 1999 } } }) captures contract then contract.game.spacecoSell("me") then contract.me.credits captures first then contract.game.players.update("me", me => ({ ...me, hull: { black: 1 } })) then contract.game.spacecoSell("me") -> first === 41979 && contract.me.credits - first === 20
 - pure mineral is a market of its own, so flooding one leaves the other's price alone, and it's worth twice its rock
   - new _Companion({ Game: Subject, at: [0, 1], rig: { hull: { mineral_black: 1 } }, spaceco: { hull: { black: 5000 } } }) captures contract then contract.game.spacecoSell("me") -> contract.me.credits === 42 && contract.outpost.hull.black === 5000
 - ore the market won't pay for stays in the hold // a sale once emptied the hold whatever it paid
@@ -20,11 +20,16 @@ SpaceCo is the only shop, and its prices move in two ways. What it pays for a mi
 ## Items and upgrades
 
 - SpaceCo buys an item back at 70% of what it charges today, not of what was paid // the rest is its restocking fee
-  - new _Companion({ Game: Subject, at: [0, 1], rig: { items: { oil: 1 } }, spaceco: { xp: 100000 } }) captures contract then contract.game.spacecoSellItem("me", "oil") -> contract.me.credits === 29
-- the part being replaced pays a quarter of its price toward the new one
-  - new _Companion({ Game: Subject, at: [0, 1], rig: { credits: 1000 }, spaceco: { vehicles: ["T2"] } }) captures contract then contract.game.spacecoBuyUpgrade("me", "T2", "vehicles") -> 1000 - contract.me.credits === 441 - 68
+  - new _Companion({ Game: Subject, at: [0, 1], rig: { items: { spaceco_teleporter: 1 } }, spaceco: { xp: 100000 } }) captures contract then contract.game.spacecoSellItem("me", "spaceco_teleporter") -> contract.me.credits === 63
+- an upgrade costs its listed price however far SpaceCo has grown, less a quarter of what the part it replaces is listed at
+  - new _Companion({ Game: Subject, at: [0, 1], rig: { credits: 1000 }, spaceco: { xp: 100000, vehicles: ["T2"] } }) captures contract then contract.game.spacecoBuyUpgrade("me", "T2", "vehicles") -> 1000 - contract.me.credits === 441 - 68
 - a new vehicle arrives whole, and any other upgrade adds room for health and no health: only a repair is a repair
   - new _Companion({ Game: Subject, at: [0, 1], rig: { credits: 5000, health: 3 }, spaceco: { vehicles: ["T2"], engines: ["T2"] } }) captures contract then contract.game.spacecoBuyUpgrade("me", "T2", "engines") then contract.me.health captures afterEngine then contract.game.spacecoBuyUpgrade("me", "T2", "vehicles") -> afterEngine === 3 && contract.me.health === contract.me.maxHealth && contract.me.maxHealth === 35
+
+## Fuel and repairs
+
+- fuel and repairs are sold by the whole credit, and the last part of one is charged as one // a request for less than a credit's worth was once served free
+  - new _Companion({ Game: Subject, at: [0, 1], rig: { credits: 10, fuel: 10 } }) captures crafted then crafted.game.spacecoRefuel("me", 0.9) captures refused then new _Companion({ Game: Subject, at: [0, 1], rig: { credits: 10, fuel: 24.9, health: 24.9 } }) captures topped then topped.game.spacecoRefuel("me", 5) then topped.me.credits captures fueled then topped.game.spacecoRepair("me") -> refused.success === false && crafted.me.fuel === 10 && fueled === 9 && topped.me.fuel === 25 && topped.me.credits === 8 && topped.me.health === 25
 
 ## Where it serves
 

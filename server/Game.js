@@ -17,6 +17,9 @@ import {
 	getScaledTransportCost,
 	getScaledItemPrice,
 	getScaledServiceCosts,
+	getMineralPrice,
+	getItemResalePrice,
+	getServicePrice,
 } from '../utils';
 import {
 	aliens,
@@ -610,10 +613,7 @@ export default class Game extends BaseGame {
 			}
 
 			const isPure = key.startsWith('mineral_');
-			const demandDrop = (this.world.spaceco.hull?.[key] || 0) / 1000;
-			const baseValue = minerals[mineralColor].value / (isPure ? 1 : 2);
-
-			const unitPrice = Math.floor(Math.max(0, baseValue - demandDrop));
+			const unitPrice = getMineralPrice(minerals[mineralColor].value, isPure, this.world.spaceco.hull?.[key]);
 			const totalPrice = unitPrice * count;
 
 			if (totalPrice > 0) {
@@ -623,7 +623,6 @@ export default class Game extends BaseGame {
 					unitPrice: unitPrice.toFixed(2),
 					totalPrice: totalPrice.toFixed(2),
 					isPure,
-					demandDrop: demandDrop.toFixed(3),
 				};
 
 				spacecoHullUpdates[key] = (this.world.spaceco.hull[key] || 0) + count;
@@ -734,7 +733,7 @@ export default class Game extends BaseGame {
 		}
 
 		// 70% of the current market price: a 30% restocking fee
-		const unitSellPrice = Math.floor(getScaledItemPrice(items[item].price, this.world.spaceco.xp) * 0.7);
+		const unitSellPrice = getItemResalePrice(items[item].price, this.world.spaceco.xp);
 		const sellValue = unitSellPrice * count;
 
 		// Update player inventory and credits
@@ -793,22 +792,12 @@ export default class Game extends BaseGame {
 		const pricePerUnit = getScaledServiceCosts(this.world.spaceco.xp).fuelPricePerUnit[engineConfig.fuelType];
 
 		const maxNeededFuel = player.maxFuel - player.fuel;
-		const maxAffordableFuel = player.credits / pricePerUnit;
+		const fullPrice = getServicePrice(maxNeededFuel, pricePerUnit);
+		const cost = Math.floor(Math.min(amount || fullPrice, fullPrice, player.credits));
 
-		let fuelToPurchase;
-		let cost;
+		if (cost < 1) return { success: false, error: 'Fuel not needed or unaffordable' };
 
-		if (amount && amount > 0) {
-			const requestedFuel = amount / pricePerUnit;
-			fuelToPurchase = Math.min(requestedFuel, maxNeededFuel, maxAffordableFuel);
-			cost = Math.floor(fuelToPurchase * pricePerUnit);
-		} else {
-			fuelToPurchase = Math.min(maxNeededFuel, maxAffordableFuel);
-			cost = Math.floor(fuelToPurchase * pricePerUnit);
-		}
-
-		if (fuelToPurchase <= 0) return { success: false, error: 'Fuel not needed or unaffordable' };
-		if (player.credits < cost) return { success: false, error: 'Insufficient credits' };
+		const fuelToPurchase = cost === fullPrice ? maxNeededFuel : cost / pricePerUnit;
 
 		spacecoLog.info('Fuel purchased', {
 			playerId,
@@ -854,8 +843,12 @@ export default class Game extends BaseGame {
 
 			const pricePerHealth = getScaledServiceCosts(this.world.spaceco.xp).repairCostPerHealthPoint;
 			const neededHealth = player.maxHealth - player.health;
-			const purchasedRepairs = amount ? Math.min(amount / pricePerHealth, neededHealth) : neededHealth;
-			const cost = Math.floor(purchasedRepairs * pricePerHealth);
+			const fullPrice = getServicePrice(neededHealth, pricePerHealth);
+			const cost = Math.floor(Math.min(amount || fullPrice, fullPrice));
+
+			if (cost < 1) return { success: false, error: 'Repairs are sold by the whole credit' };
+
+			const purchasedRepairs = cost === fullPrice ? neededHealth : cost / pricePerHealth;
 
 			if (player.credits < cost) {
 				spacecoLog.debug('Cannot afford player repair');

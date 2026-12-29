@@ -67,6 +67,21 @@ describe('SpaceCo previews against the server', () => {
 		expect(quoted).toBe(player.credits - game.players.get(id).credits);
 	});
 
+	it('quotes a fill at what the server charges, the last part of a credit included', async () => {
+		const { game, id, player } = outfit();
+		const nearlyFull = { fuel: player.maxFuel - 3.7 };
+		game.players.update(id, _ => ({ ..._, ...nearlyFull }));
+		gameContext.players.update(id, _ => ({ ..._, ...nearlyFull }));
+		const root = await render('refuel');
+		const button = [...root.querySelectorAll('button')].find(b => b.textContent.includes('Fill'));
+
+		const quoted = amountIn(button);
+		expect(game.spacecoRefuel(id, quoted).success).toBe(true);
+
+		expect(quoted).toBe(player.credits - game.players.get(id).credits);
+		expect(game.players.get(id).fuel).toBe(player.maxFuel);
+	});
+
 	it('quotes a transport at the scaled fare the server charges', async () => {
 		const { game, id, player } = outfit();
 		game.world.spaceco.hull.white = 1000;

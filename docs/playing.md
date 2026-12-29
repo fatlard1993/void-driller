@@ -78,7 +78,7 @@ Timed and remote charges destroy the minerals they reach. They also set off fuel
 
 - **Prices fall as you sell.** The more of one mineral SpaceCo has had on this contract, the less it pays for it: a credit less for every thousand. It remembers when you move on.
 - **Selling is also how you leave.** The next asteroid opens once SpaceCo has bought enough of the right mineral from your contract.
-- **SpaceCo grows on your ore.** That's its Galactic Market Share. As it goes up, so do its prices.
+- **SpaceCo grows on your ore.** That's its Galactic Market Share. As it goes up, so do its prices for items, fuel, repairs and transport.
 - **Pension Credits are the score.** They come from buying equipment, from transports and from achievements. The company suggests 25,000 for "basic comfort".
 
 The outpost can be hurt too. Dig out the rock under it and it falls, and it doesn't care for lava, gas or explosives either. It can be repaired, at your expense.

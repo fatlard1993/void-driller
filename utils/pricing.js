@@ -25,6 +25,37 @@ export function getScaledItemPrice(basePrice, spacecoXp) {
 }
 
 /**
+ * What SpaceCo pays for one of a mineral: a credit less for every thousand of it already sold
+ * @param {number} value - The mineral's value
+ * @param {boolean} isPure - Pure mineral, rather than rock at half the value
+ * @param {number} sold - How much of it, rock or pure, the contract has sold
+ * @returns {number} Credits for each
+ */
+export function getMineralPrice(value, isPure, sold = 0) {
+	return Math.max(0, Math.floor(isPure ? value : value / 2) - Math.floor(sold / 1000));
+}
+
+/**
+ * What SpaceCo pays for an item: 70% of what it charges now
+ * @param {number} basePrice - Base item price
+ * @param {number} spacecoXp - Current SpaceCo experience points
+ * @returns {number} Credits for each
+ */
+export function getItemResalePrice(basePrice, spacecoXp) {
+	return Math.floor((getScaledItemPrice(basePrice, spacecoXp) * 7) / 10);
+}
+
+/**
+ * What a service costs in whole credits, the last part of one charged as one
+ * @param {number} units - Fuel or health
+ * @param {number} pricePerUnit - Credits for each
+ * @returns {number} Credits
+ */
+export function getServicePrice(units, pricePerUnit) {
+	return Math.ceil(units * pricePerUnit - 1e-6); // a tank's float dust isn't a credit's worth
+}
+
+/**
  * Calculate scaled service costs (fuel, repair, rescue) based on SpaceCo XP
  * @param {number} spacecoXp - Current SpaceCo experience points
  * @returns {object} Object containing all scaled service costs

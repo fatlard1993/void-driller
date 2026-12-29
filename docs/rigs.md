@@ -8,7 +8,7 @@ A rig is four things: a **vehicle**, a **drill**, an **engine** and, if you want
 
 Each outpost stocks only a few upgrades, usually one better than the last asteroid's. With more drillers on the contract, it stocks more of each.
 
-Prices here are SpaceCo's to begin with. They rise with its Galactic Market Share.
+These are SpaceCo's listed prices. Vehicles, drills, engines and parts stay at theirs; what an item costs rises with SpaceCo's Galactic Market Share.
 
 ## What to buy first
 
