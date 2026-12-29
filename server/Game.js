@@ -1621,21 +1621,22 @@ export default class Game extends BaseGame {
 					collectedMinerals[mineralType] = (collectedMinerals[mineralType] || 0) + 1;
 				}
 
-				// Collect pure minerals and other items (but not explosives to avoid chain reactions)
+				// Everything loose is collected, fuel too; a charge goes off instead
 				cell.items.forEach(item => {
 					if (item.name.startsWith('mineral_')) {
 						const mineralType = item.name.replace('mineral_', '');
 						const pureKey = `mineral_${mineralType}`;
 						collectedMinerals[pureKey] = (collectedMinerals[pureKey] || 0) + 1;
 					} else if (!item.name.includes('charge') && !item.name.includes('implosion')) {
-						// Don't collect explosives to avoid chain reactions
 						collectedItems[item.name] = (collectedItems[item.name] || 0) + 1;
 					}
 				});
 
 				// Check for chain reactions with other explosives
 				cell.items.forEach(item => {
-					if ((item.name.includes('charge') || item.name === 'oil') && !(x === position.x && y === position.y)) {
+					this.dropDetonators({ x, y }, item.name);
+
+					if (/charge|implosion/.test(item.name) && !(x === position.x && y === position.y)) {
 						// Small delay for chain reaction visual effect
 						this.after(200, () => {
 							if (item.name === 'gravity_charge') {
@@ -3520,6 +3521,20 @@ export default class Game extends BaseGame {
 		this.broadcastWithGameState(event, data, spacecoFields, 'spaceco');
 	}
 
+	/** A charge that's gone takes its detonator with it, whoever holds it */
+	dropDetonators({ x, y }, charge) {
+		const detonator = { remote_charge: `detonator_${x}_${y}`, void_implosion: `void_detonator_${x}_${y}` }[charge];
+
+		this.players.forEach((player, playerId) => {
+			if (!player.items[detonator]) return;
+
+			const { [detonator]: _dropped, ...items } = player.items;
+
+			this.players.update(playerId, _ => ({ ..._, items }));
+			this.broadcast('useItem', { playerId, updates: { items }, item: 'remove_detonator' });
+		});
+	}
+
 	disarmBomb(playerId, position) {
 		const player = this.players.get(playerId);
 		if (!player) return { success: false, error: 'Player not found' };
@@ -3536,24 +3551,7 @@ export default class Game extends BaseGame {
 		// Remove the bomb from the cell
 		cell.items.splice(bombIndex, 1);
 
-		// Remove appropriate detonator from ALL players who have it
-		const detonatorKey = bombType === 'void_implosion' ? `void_detonator_${x}_${y}` : `detonator_${x}_${y}`;
-		this.players.forEach((playerData, playerIdIter) => {
-			if (playerData.items[detonatorKey]) {
-				const updates = { items: { ...playerData.items, [detonatorKey]: playerData.items[detonatorKey] - 1 } };
-				if (updates.items[detonatorKey] <= 0) {
-					delete updates.items[detonatorKey];
-				}
-				this.players.update(playerIdIter, _ => ({ ..._, ...updates }));
-
-				// Broadcast the inventory update to the affected player
-				this.broadcast('useItem', {
-					playerId: playerIdIter,
-					updates: updates,
-					item: 'remove_detonator',
-				});
-			}
-		});
+		this.dropDetonators(position, bombType);
 
 		playerLog.info('Bomb disarmed successfully', { playerId, position });
 

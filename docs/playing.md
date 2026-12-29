@@ -70,7 +70,7 @@ A charge goes down where your rig is standing. Then move.
 | Gravity Charge | 2 seconds after you set it              | Pulls in what's within 4 tiles, and you collect it |
 | Void Implosion | By detonator                            | The same, within 6 tiles                           |
 
-Timed and remote charges destroy the minerals they reach. They also set off fuel and other charges lying in range, which is either a chain reaction or an accident.
+Timed and remote charges destroy the minerals they reach. They also set off fuel and other charges lying in range, which is either a chain reaction or an accident. A gravity charge or void implosion collects the fuel and sets off only the charges.
 
 ## Getting paid
 
