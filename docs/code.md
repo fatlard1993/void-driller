@@ -7,7 +7,7 @@ It's JavaScript, on [Bun](https://bun.sh), with [Phaser](https://phaser.io) for 
 ```sh
 bun install
 bun dev --database /tmp/drill.json    # a save of its own, so yours is safe
-bun test
+bun run test
 bun run lint
 bun run format
 ```
@@ -16,7 +16,7 @@ bun run format
 
 `bun run dev:clean` deletes `~/.void-driller.json` first. That's your real save.
 
-`bun install` sets up a pre-push hook that runs lint and the tests.
+`bun run test` runs the tests, then the documents in `lld/`. `bun install` sets up a pre-push hook that runs lint and both.
 
 ## Where things are
 
@@ -30,9 +30,16 @@ bun run format
 | `utils/`                          | What the server and the page both work out: movement, prices, the grid |
 | `client/Play/`                    | The game in the page, and its dialogs                                  |
 | `client/Watch/`                   | The TV's view                                                          |
+| `lld/`                            | What was decided about the rules and why, checked as tests             |
 | `docs/help.md`, `docs/briefings/` | Read by the game as well as by people                                  |
 
 The server decides everything. The page shows what a path would cost, but the server works it out again.
+
+## The rules, written down
+
+`lld/` has a document for each part of the game whose rules lean on each other: [digging](../lld/digging.lld.md), [lava, gas and explosives](../lld/hazards.lld.md), [what SpaceCo pays and charges](../lld/market.lld.md) and [a new asteroid](../lld/asteroid.lld.md). Their claims run as tests, with [lldtdd](https://fatlard1993.github.io/lldtdd/), on small asteroids drawn in the claim. A change to one is a change to the game's design, and its commit says why.
+
+`bun run lld` runs them alone, and `bun run lld lld/digging.lld.md` only that one.
 
 ## These pages
 

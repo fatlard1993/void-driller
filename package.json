@@ -27,7 +27,9 @@
 		"service:disable": "vbc-service disable",
 		"service:reload": "vbc-service reload",
 		"deploy": "bun run build && bun run service:reload",
-		"test": "bun test",
+		"test": "bun test && bun run lld",
+		"lld": "lldtdd run --no-mutate --fail-on-pending --fail-on-weak",
+		"lld:lint": "lldtdd lint",
 		"lint": "bun --bun eslint",
 		"lint:fix": "bun --bun eslint --fix",
 		"format": "bun run lint:fix && bun --bun prettier --write .",
@@ -70,6 +72,7 @@
 		"eslint-plugin-write-good-comments": "^0.2.0",
 		"globals": "^17.14.0",
 		"happy-dom": "^21.0.4",
+		"lldtdd": "^0.4.1",
 		"prettier": "^3.10.1",
 		"puppeteer-core": "^26.3.0"
 	},

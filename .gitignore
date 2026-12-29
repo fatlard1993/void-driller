@@ -6,3 +6,6 @@ node_modules/
 build/
 
 .vscode
+
+# lldtdd, stopped in the middle
+.lldtdd-*

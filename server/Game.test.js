@@ -97,37 +97,6 @@ describe('Game', () => {
 		expect(game.initiateTrade(id, id).success).toBe(false);
 	});
 
-	test('SpaceCo serves a rig beside the outpost and refuses one away from it', () => {
-		const { game } = outfit();
-		const { id } = playerAtOutpost(game);
-
-		expect(game.spacecoPatron(id).player.id).toBe(id);
-
-		game.players.update(id, _ => ({ ..._, position: { x: _.position.x + 2, y: _.position.y } }));
-
-		expect(game.spacecoPatron(id).error.error).toMatch(/at the SpaceCo outpost/);
-		expect(game.spacecoRefuel(id, 10).success).toBe(false);
-	});
-
-	test('a rescue costs the fare, stops the path and lands at the outpost', () => {
-		const { game, sent } = outfit();
-		const { id } = game.addPlayer('Stranded');
-		const { position } = game.world.spaceco;
-
-		game.players.update(id, _ => ({ ..._, position: { x: position.x + 3, y: position.y + 3 }, credits: 0 }));
-		expect(game.spacecoRescue(id).success).toBe(false);
-
-		game.players.update(id, _ => ({ ..._, credits: 1000, moving: true, _movementSessionId: 7 }));
-		expect(game.spacecoRescue(id).success).toBe(true);
-
-		const rescued = game.players.get(id);
-
-		expect(rescued.position).toEqual(position);
-		expect(rescued.moving).toBe(false);
-		expect(rescued.credits).toBeLessThan(1000);
-		expect(sent.some(({ update }) => update === 'spacecoRescue')).toBe(true);
-	});
-
 	test("a broadcast that earns an achievement awards it once, after it's gone out, and says so", () => {
 		const sent = [];
 		const server = { games: {}, url: 'http://test', logger: quiet, socketBroadcast: data => sent.push(data) };
@@ -223,18 +192,6 @@ describe('Game', () => {
 		}
 	});
 
-	test('a path with a two-cell jump is refused before any step is taken', () => {
-		const { game, sent } = outfit();
-		const { id } = playerAtOutpost(game);
-		const { position } = game.players.get(id);
-
-		game.movePlayer(id, [{ x: position.x + 2, y: position.y }]);
-
-		expect(sent.at(-1).update).toBe('invalidMovement');
-		expect(game.players.get(id).position).toEqual(position);
-		expect(game.players.get(id).moving).toBe(false);
-	});
-
 	test('every achievement trigger names an event the server emits', async () => {
 		const source = (
 			await Promise.all(['Game.js', 'effects.js'].map(file => Bun.file(`${import.meta.dir}/${file}`).text()))
@@ -254,30 +211,5 @@ describe('Game', () => {
 		const dead = triggers.filter(({ type }) => !emitted.has(type));
 
 		expect(dead).toEqual([]);
-	});
-
-	test('SpaceCo stocks up once per new head count, not once per join', () => {
-		const { game } = outfit();
-		const shop = { ...game.world.spaceco.shop };
-		const listed = game.world.spaceco.vehicles.length;
-
-		const first = game.addPlayer('One');
-		game.addPlayer('Two');
-		const third = game.addPlayer('Three');
-
-		Object.entries(shop).forEach(([item, stock]) => {
-			if (stock > 0) expect(game.world.spaceco.shop[item]).toBe(stock + 2);
-		});
-		expect(game.world.spaceco.vehicles.length).toBe(listed + 1);
-
-		// A rejoin at the same head count, and a leave, change nothing
-		game.removePlayer(third.id);
-		game.addPlayer('Three again');
-		game.removePlayer(first.id);
-
-		Object.entries(shop).forEach(([item, stock]) => {
-			if (stock > 0) expect(game.world.spaceco.shop[item]).toBe(stock + 2);
-		});
-		expect(game.world.spaceco.vehicles.length).toBe(listed + 1);
 	});
 });

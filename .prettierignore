@@ -1,1 +1,4 @@
 build
+
+# Prettier joins a document's module pointer to the annotation under it, and lldtdd reads them by the line
+**/*.lld.md
