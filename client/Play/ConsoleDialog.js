@@ -525,11 +525,11 @@ export default class ConsoleDialog extends (styled(BaseDialog)`
 
 				if (!dirtyCount && !pureCount) return [];
 
-				const demandDrop = (gameContext.serverState.world.spaceco.hull?.[name] || 0) / 1000;
+				const { hull = {} } = gameContext.serverState.world.spaceco;
 				const baseValue = minerals[name].value;
 
-				const dirtyUnitPrice = Math.floor(Math.max(0, baseValue / 2 - demandDrop));
-				const pureUnitPrice = Math.floor(Math.max(0, baseValue - demandDrop));
+				const dirtyUnitPrice = Math.floor(Math.max(0, baseValue / 2 - (hull[name] || 0) / 1000));
+				const pureUnitPrice = Math.floor(Math.max(0, baseValue - (hull[`mineral_${name}`] || 0) / 1000));
 				const dirtyPrice = dirtyCount ? dirtyUnitPrice * dirtyCount : 0;
 				const purePrice = pureCount ? pureUnitPrice * pureCount : 0;
 
