@@ -30,7 +30,7 @@ Rock comes in ten colors, each a mineral, from soft white tritanium to black qua
 - Denser rock burns more fuel to dig, and a full hold burns up to 20% more.
 - With the hold full you can still drive, but not dig.
 
-Rock doesn't always hold still. Dig out what's under you, and you fall: the first tile is free, and each one after it costs 2 health.
+Rock doesn't always hold still. Your rig grips any rock touching it, so a tunnel holds you, roof and walls as well as floor. Lose the last of it, to a charge or by driving out into a cavern, and you fall: the first tile is free, and each one after it costs 2 health. Fall into lava or gas and you pay for that too.
 
 Three minerals have a temper. Green byzanium lets out gas about one time in eight. Red adamantite blows up about as often. Pink saronite now and then gives off a pulse.
 

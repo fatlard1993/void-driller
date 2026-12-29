@@ -55,5 +55,7 @@ A rig grips whatever rock touches it, a wall or a ceiling as well as a floor. Di
 
 - any rock among the eight cells around it holds a rig up, and with none it falls until some does
   - new _Companion({ Game: Subject, map: ["..#..", ".....", ".....", ".....", ".....", "#####"], at: [1, 1] }) captures contract then contract.game.checkForPlayerFalls() then contract.at captures held then contract.cell(2, 0) captures ceiling then Object.assign(ceiling, { ground: {} }) then contract.game.checkForPlayerFalls() -> held === "1,1" && contract.at === "1,4"
+- lava and gas are no floor and no way through: a rig falls into a pool, not past it to a cave below, and pays what driving in costs // it once landed in the cave, through the pool's rock floor
+  - new _Companion({ Game: Subject, map: [".......", ".......", ".......", "#~~~~~#", "#######", ".......", "#######"], at: [3, 1] }) captures contract then contract.game.checkForPlayerFalls() -> contract.at === "3,3" && contract.me.health === 13
 - the first cell of a fall is free, and each one after it costs 2 health
   - new _Companion({ Game: Subject, map: [".....", ".....", ".....", "#####"], at: [2, 1] }) captures short then short.game.checkForPlayerFalls() then new _Companion({ Game: Subject, map: [".....", ".....", ".....", ".....", ".....", "#####"], at: [2, 1] }) captures long then long.game.checkForPlayerFalls() -> short.at === "2,2" && short.me.health === 25 && long.at === "2,4" && long.me.health === 21

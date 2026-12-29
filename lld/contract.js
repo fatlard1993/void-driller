@@ -178,6 +178,14 @@ export default class Contract {
 		);
 	}
 
+	/** The same, with every chance that could come up coming up on the first step */
+	driveUnlucky(...cells) {
+		rolling(
+			() => 0,
+			() => this.drive(...cells),
+		);
+	}
+
 	/** What the page says of this path before it's sent: 'fine', or why its first bad cell is refused */
 	preview(...cells) {
 		const path = cells.map(([x, y]) => ({ x, y }));

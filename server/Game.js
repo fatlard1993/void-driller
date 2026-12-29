@@ -110,6 +110,9 @@ function configurationStats({ vehicle, drill, engine, part }) {
 // A rig standing on a cell: finite whole coordinates
 const hasPosition = ({ position }) => Number.isInteger(position?.x) && Number.isInteger(position?.y);
 
+const contactDamage = { lava: 10, gas: 5, alien: 3 };
+const hazardDamage = hazards => hazards.reduce((total, { type }) => total + (contactDamage[type] ?? 0), 0);
+
 export default class Game extends BaseGame {
 	// What a driller can do from their page (act): see actions.js
 	actions = drillerActions;
@@ -3138,14 +3141,8 @@ export default class Game extends BaseGame {
 		for (let y = startY; y < this.world.depth - 1; y++) {
 			const testPos = { x: position.x, y };
 
-			// Check if position is clear and has wheel support
-			const cell = this.world.grid[testPos.x][testPos.y];
-			if (!cell.ground?.type && !(cell.hazards && cell.hazards.length > 0)) {
-				const wheelSupport = hasWheelSupport(testPos, this.world.grid, [], 'right');
-				if (wheelSupport.hasSupport) {
-					return testPos;
-				}
-			}
+			// Lava and gas don't hold a rig up: passed over here, they'd put it in the next cave down
+			if (hasWheelSupport(testPos, this.world.grid, [], 'right').hasSupport) return testPos;
 		}
 
 		// If no direct path down, search in expanding radius
@@ -3233,10 +3230,15 @@ export default class Game extends BaseGame {
 			this.players.update(playerId, _ => ({ ..._, ...updates }));
 			this.broadcast('playerFall', { playerId, updates, fallDistance });
 
-			// Check if player landed near lava and trigger spilling
-			const landingCell = this.world.grid[landingPosition.x]?.[landingPosition.y];
-			if (landingCell?.hazards?.some(h => h.type === 'lava')) {
-				this.spillLava(landingPosition);
+			const { hazards = [] } = this.world.grid[landingPosition.x][landingPosition.y];
+			const damage = hazardDamage(hazards);
+
+			if (damage) this.hurtPlayers({ players: [playerId], damage });
+
+			// The pool a rig died in lies still, as when it drives into one
+			if (this.players.get(playerId).health > 0) {
+				if (hazards.some(({ type }) => type === 'lava')) this.spillLava(landingPosition);
+				if (hazards.some(({ type }) => type === 'gas')) this.dissipateGas(landingPosition);
 			}
 		} else if (falling) {
 			this.broadcast('playerFall', { playerId, updates: { position: player.position, health: player.health } });
@@ -3350,24 +3352,11 @@ export default class Game extends BaseGame {
 
 		this.players.set(playerId, updatedPlayer);
 
-		let damage = 0;
-		if (this.world.grid[position.x][position.y]) {
-			const cell = this.world.grid[position.x][position.y];
+		const dug = cell.ground?.type;
+		const damage = hazardDamage(cell.hazards);
 
-			// Apply mineral-specific effects before clearing ground
-			if (cell.ground?.type) {
-				this.applyGroundMiningEffects(position, cell.ground.type, playerId);
-			}
-
-			cell.ground = {};
-			cell.items = cell.items.filter(item => item.placed);
-
-			cell.hazards.forEach(hazard => {
-				if (hazard.type === 'lava') damage += 10;
-				else if (hazard.type === 'gas') damage += 5;
-				else if (hazard.type === 'alien') damage += 3;
-			});
-		}
+		cell.ground = {};
+		cell.items = cell.items.filter(item => item.placed);
 
 		this.broadcast('playerMove', { player: this.players.get(playerId), ground });
 
@@ -3386,6 +3375,9 @@ export default class Game extends BaseGame {
 		}
 
 		this.processEnvironmentalEffects(position, surrounds);
+
+		// Last, so gas let out of the rock isn't also gas the rig drove into
+		if (dug) this.applyGroundMiningEffects(position, dug, playerId);
 	}
 
 	stopMovement(playerId) {

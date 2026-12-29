@@ -25,6 +25,8 @@ They wake from the side they'd flow out of. So a driller can go over a pool, or 
   - new _Companion({ Game: Subject, map: ["#####", "#.###", "##%##", "#####"], at: [1, 1] }) captures over then over.drive([2, 1]) then new _Companion({ Game: Subject, map: ["#####", "##%##", "#.###", "#####"], at: [1, 2] }) captures under then under.drive([2, 2]) then wait 5s -> over.me.health === 22 && under.me.health === 25 && under.map[1] === "##%##"
 - driving into lava costs 10 and into gas 5, and having either reach the rig costs 3
   - new _Companion({ Game: Subject, map: ["#####", "#.~##", "#####"], at: [1, 1] }) captures lava then lava.drive([2, 1]) then lava.me.health captures burned then new _Companion({ Game: Subject, map: ["#####", "#.%##", "#####"], at: [1, 1] }) captures gas then gas.drive([2, 1]) then gas.me.health captures choked then new _Companion({ Game: Subject, map: ["#####", "#.~##", "#####"], at: [1, 1] }) captures reached then reached.game.spillLava({ x: 2, y: 1 }) then new _Companion({ Game: Subject, map: ["#####", "#.%##", "#####"], at: [1, 1] }) captures drifted then drifted.game.dissipateGas({ x: 2, y: 1 }) -> burned === 15 && choked === 20 && reached.me.health === 22 && drifted.me.health === 22
+- byzanium that lets gas out costs the rig that dug it 3, as gas that reached it, and not 5 more for driving in
+  - new _Companion({ Game: Subject, map: [".....", ".....", "##G##", "#####"], rig: { configuration: { vehicle: "T1", drill: "T10", engine: "T1" } } }) captures contract then contract.driveUnlucky([2, 2]) then contract.count("dissipateGas") captures early then wait 5s -> early === 0 && contract.count("dissipateGas") > 0 && contract.me.health === 22
 
 ## How they end
 
