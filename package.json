@@ -31,6 +31,7 @@
 		"lint": "bun --bun eslint",
 		"lint:fix": "bun --bun eslint --fix",
 		"format": "bun run lint:fix && bun --bun prettier --write .",
+		"screenshots": "bun scripts/screenshots.js",
 		"version": "npm version"
 	},
 	"repository": {
@@ -67,7 +68,8 @@
 		"eslint-plugin-write-good-comments": "^0.2.0",
 		"globals": "^17.14.0",
 		"happy-dom": "^21.0.4",
-		"prettier": "^3.10.1"
+		"prettier": "^3.10.1",
+		"puppeteer-core": "^26.3.0"
 	},
 	"webGame": {
 		"title": "Void Driller: Mine the Void",
