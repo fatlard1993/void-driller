@@ -2152,9 +2152,6 @@ function applyHazardsByPickingSpots(world, worldConfig, asteroidShape, holePatte
 		}
 	}
 
-	// Apply physics-based layering: gas should never be below lava
-	applyPhysicsLayering(world);
-
 	// Step 4: Place lava/gas bubbles in solid ground
 	if (worldConfig.lava_bubbles) {
 		const bubbleCount = Array.isArray(worldConfig.lava_bubbles.count)
@@ -2228,68 +2225,6 @@ function placeBubbles(world, hazardType, count, asteroidShape) {
 			world.grid[x][y].hazards = [];
 		}
 		world.grid[x][y].hazards.push({ type: hazardType });
-	}
-}
-
-/**
- * Apply physics-based layering to ensure gas floats above lava
- * This post-processes the hazard placement to fix physics violations globally
- * @param world
- */
-function applyPhysicsLayering(world) {
-	// Multiple passes to handle complex interactions
-	for (let pass = 0; pass < 3; pass++) {
-		// Pass 1: Remove any gas that has lava below it (gas should float up)
-		for (let x = 0; x < world.width; x++) {
-			for (let y = 0; y < world.depth - 1; y++) {
-				if (!world.grid[x] || !world.grid[x][y] || !world.grid[x][y].hazards) continue;
-
-				const hasGas = world.grid[x][y].hazards.some(h => h.type === 'gas');
-				if (!hasGas) continue;
-
-				// Check if there's lava anywhere below this gas
-				let lavaBelow = false;
-				for (let checkY = y + 1; checkY < world.depth; checkY++) {
-					if (world.grid[x] && world.grid[x][checkY] && world.grid[x][checkY].hazards) {
-						if (world.grid[x][checkY].hazards.some(h => h.type === 'lava')) {
-							lavaBelow = true;
-							break;
-						}
-					}
-				}
-
-				// If lava is below gas, remove the gas (it should have floated up)
-				if (lavaBelow) {
-					world.grid[x][y].hazards = world.grid[x][y].hazards.filter(h => h.type !== 'gas');
-				}
-			}
-		}
-
-		// Pass 2: Remove any lava that has gas above it (lava should sink down)
-		for (let x = 0; x < world.width; x++) {
-			for (let y = 1; y < world.depth; y++) {
-				if (!world.grid[x] || !world.grid[x][y] || !world.grid[x][y].hazards) continue;
-
-				const hasLava = world.grid[x][y].hazards.some(h => h.type === 'lava');
-				if (!hasLava) continue;
-
-				// Check if there's gas anywhere above this lava
-				let gasAbove = false;
-				for (let checkY = y - 1; checkY >= 0; checkY--) {
-					if (world.grid[x] && world.grid[x][checkY] && world.grid[x][checkY].hazards) {
-						if (world.grid[x][checkY].hazards.some(h => h.type === 'gas')) {
-							gasAbove = true;
-							break;
-						}
-					}
-				}
-
-				// If gas is above lava, remove the lava (it should have sunk down)
-				if (gasAbove) {
-					world.grid[x][y].hazards = world.grid[x][y].hazards.filter(h => h.type !== 'lava');
-				}
-			}
-		}
 	}
 }
 

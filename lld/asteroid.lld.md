@@ -21,6 +21,8 @@ One site can have two veins of a color with different yields, as the first one d
 
 - items lie in any roofed pocket, a cave or a tunnel, so a site without tunnels still has some // only tunnels once counted, and two sites had none
   - _Companion.withItem(_Companion.asteroid({ tunnelSystems: { count: [0, 0] }, caves: { medium: [3, 3] }, items: { budget: [6, 6], types: { oil: 100 } } }), "oil") captures inCaves then _Companion.withItem(_Companion.asteroid({ craters: {}, caves: {}, items: { budget: [6, 6], types: { oil: 100 } } }), "oil") captures inTunnels -> inCaves.length === 6 && inCaves.every(({ ground }) => !ground?.type) && inTunnels.length === 6 && inTunnels.every(({ ground }) => !ground?.type)
+- lava sinks and gas floats: in one open shaft gas can lie over lava and never under it
+  - Array.of(1, 2, 3, 4, 5, 6).flatMap(seed => _Companion.shafts(_Companion.asteroid({ caves: { medium: [3, 3] }, lava_pools: { count: [4, 4] }, gas_pockets: { count: [4, 4] } }, seed))) captures shafts -> shafts.some(shaft => /%.*~/.test(shaft)) && !shafts.some(shaft => /~.*%/.test(shaft))
 - aliens keep to the caves: a site of tunnels alone has none, whatever its budget
   - _Companion.cells(_Companion.asteroid({ tunnelSystems: { count: [0, 0] }, caves: { medium: [3, 3] }, aliens: { budget: [4, 4], types: ["rock_mite"] } })).filter(({ hazards }) => hazards.length) captures inCaves then _Companion.cells(_Companion.asteroid({ craters: {}, caves: {}, aliens: { budget: [4, 4], types: ["rock_mite"] } })).filter(({ hazards }) => hazards.length) captures inTunnels -> inCaves.length === 4 && inCaves.every(({ hazards }) => hazards[0].name === "rock_mite") && inTunnels.length === 0
 - the top four rows are always open sky, whatever shape the rock is

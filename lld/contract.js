@@ -228,6 +228,17 @@ export default class Contract {
 		return Contract.cells(asteroid).filter(({ items }) => items.some(({ name }) => name === item));
 	}
 
+	/** Each open run of a column, top to bottom, as ~ lava, % gas and . air */
+	static shafts({ grid }) {
+		return grid.flatMap(column =>
+			column
+				.map(({ ground, hazards }) => (ground?.type ? '#' : markOf({ hazards })))
+				.join('')
+				.split('#')
+				.filter(Boolean),
+		);
+	}
+
 	/** The patterns whose cells carry their vein's index, each drawn as the second vein of an asteroid of its own */
 	static marking(...patterns) {
 		return patterns.filter(pattern => {
