@@ -1,0 +1,44 @@
+name: site
+
+# The docs site, README.md and docs/ as pages, at https://fatlard1993.github.io/void-driller/
+on:
+  push:
+    branches: [main]
+    paths:
+      [README.md, docs/*.md, img/**, site/**, scripts/buildSite.js, package.json, bun.lock, .github/workflows/site.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      # The install's own scripts build the game's client, which the site does not use
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run build:site --pages https://fatlard1993.github.io/void-driller/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

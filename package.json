@@ -32,6 +32,8 @@
 		"lint:fix": "bun --bun eslint --fix",
 		"format": "bun run lint:fix && bun --bun prettier --write .",
 		"screenshots": "bun scripts/screenshots.js",
+		"clips": "bun scripts/clips.js",
+		"build:site": "bun scripts/buildSite.js",
 		"version": "npm version"
 	},
 	"repository": {
@@ -41,7 +43,7 @@
 	"bugs": {
 		"url": "https://github.com/fatlard1993/void-driller/issues"
 	},
-	"homepage": "https://github.com/fatlard1993/void-driller#readme",
+	"homepage": "https://fatlard1993.github.io/void-driller/",
 	"dependencies": {
 		"@vanilla-bean/components": "^7.12.0",
 		"@vanilla-bean/web-game-framework": "^0.2.6",

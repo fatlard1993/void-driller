@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Void Driller</title>
+
+		<meta charset="UTF-8" />
+		<base href="/" />
+		<meta
+			name="description"
+			content="A retro sci-fi mining game: drill asteroids for SpaceCo, alone or with friends, and try to retire before the void eats you."
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<meta name="theme-color" content="#0b1620" />
+
+		<!-- The canvas is dark before the theme's script loads; without this the first paint is white -->
+		<style>
+			:root {
+				color-scheme: dark;
+			}
+
+			body {
+				font-family: system-ui, sans-serif;
+				line-height: 1.55;
+			}
+
+			#plain-page {
+				max-width: 900px;
+				margin: 0 auto;
+				padding: 12px;
+				overflow-wrap: anywhere;
+			}
+
+			#plain-page img {
+				max-width: 100%;
+			}
+
+			#plain-page pre,
+			#plain-page table {
+				display: block;
+				overflow-x: auto;
+			}
+		</style>
+
+		<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+		<!-- Joins the sites on fatlard1993.github.io for someone who came in by its front page; otherwise it draws nothing -->
+		<script src="https://fatlard1993.github.io/bar.js"></script>
+		<script type="module" src="./index.js"></script>
+	</head>
+	<body></body>
+</html>
