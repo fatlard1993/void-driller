@@ -21,11 +21,11 @@ It's a big download, nearly 600 MB, because the music and the voices come with i
 
 Add them after `bun start`:
 
-| Option              | What it sets                          | Without it             |
-| ------------------- | ------------------------------------- | ---------------------- |
-| `--port`, `-p`      | The port it's served on               | `1040`                 |
-| `--database`, `-d`  | The file the saves are in             | `~/.void-driller.json` |
-| `--verbosity`, `-v` | How little it logs: `0` is everything | `1`                    |
+| Option              | What it sets                                                         | Without it             |
+| ------------------- | -------------------------------------------------------------------- | ---------------------- |
+| `--port`, `-p`      | The port it's served on                                              | `1040`                 |
+| `--database`, `-d`  | The file the saves are in                                            | `~/.void-driller.json` |
+| `--verbosity`, `-v` | How much it logs: `0` is only errors and warnings, `3` is everything | `1`                    |
 
 ```sh
 bun start --port 8080 --database ~/games/drillers.json

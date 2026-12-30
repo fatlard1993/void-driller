@@ -6,7 +6,7 @@ import { setVerbosity } from '../utils/logger.js';
 // What the documents' claims run in: a contract on a small asteroid drawn in the claim, with nothing saved and no server
 // listening, and asteroids rolled from a seed. A document names this as its companion.
 
-setVerbosity(0);
+setVerbosity(-1);
 
 const quiet = { info() {}, debug() {}, warning() {}, warn() {}, error() {} };
 

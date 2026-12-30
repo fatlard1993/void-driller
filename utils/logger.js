@@ -1,4 +1,4 @@
-import Log from 'log';
+import Log from '@vanilla-bean/log';
 
 const loggerDefaults = {
 	verbosity: process.env.NODE_ENV === 'production' ? 1 : 3,
@@ -15,14 +15,14 @@ const loggerDefaults = {
 	},
 };
 
-export const serverLog = new Log({ tag: 'server', defaults: loggerDefaults });
-export const clientLog = new Log({ tag: 'client', defaults: loggerDefaults });
-export const gameLog = new Log({ tag: 'game', defaults: loggerDefaults });
-export const playerLog = new Log({ tag: 'player', defaults: loggerDefaults });
-export const worldLog = new Log({ tag: 'world', defaults: loggerDefaults });
-export const spacecoLog = new Log({ tag: 'spaceco', defaults: loggerDefaults });
+export const serverLog = new Log({ tag: 'server', ...loggerDefaults });
+export const clientLog = new Log({ tag: 'client', ...loggerDefaults });
+export const gameLog = new Log({ tag: 'game', ...loggerDefaults });
+export const playerLog = new Log({ tag: 'player', ...loggerDefaults });
+export const worldLog = new Log({ tag: 'world', ...loggerDefaults });
+export const spacecoLog = new Log({ tag: 'spaceco', ...loggerDefaults });
 
-export const log = new Log({ tag: 'void-driller', defaults: loggerDefaults });
+export const log = new Log({ tag: 'void-driller', ...loggerDefaults });
 
 export const setVerbosity = level => {
 	loggerDefaults.verbosity = level;

@@ -29,7 +29,7 @@ const { options } = new Argi({
 			type: 'number',
 			alias: 'v',
 			defaultValue: process.env.NODE_ENV === 'production' ? 1 : 3,
-			description: 'Logging verbosity level (0=all, 1=production, 2=development, 3=debug)',
+			description: 'How much is logged: -1 nothing, 0 errors and warnings, 1 what happens too, 2 and 3 more detail',
 		},
 	},
 });

@@ -6,11 +6,11 @@
       "name": "void-driller",
       "dependencies": {
         "@vanilla-bean/components": "^7.12.0",
+        "@vanilla-bean/log": "^8.0.0",
         "@vanilla-bean/web-game-framework": "^0.2.6",
         "argi-cli": "^1.0.0",
         "augmented-ui": "^2.0.0",
         "emoji-js": "^3.9.0",
-        "log": "github:fatlard1993/log#e0d55f6",
         "marked": "^18.2.0",
         "phaser": "^3.90.0",
       },
@@ -150,6 +150,8 @@
     "@vanilla-bean/components": ["@vanilla-bean/components@7.12.0", "", { "dependencies": { "@ctrl/tinycolor": "^4.3.1", "@fontsource-variable/kode-mono": "^5.3.0", "@fortawesome/fontawesome-free": "^7.3.1", "@vanilla-bean/hypertether": "^1.2.2", "@vanilla-bean/oxject": "^1.0.0", "nanoid": "^6.0.2" }, "peerDependencies": { "@eslint/compat": "^2.1.0", "@eslint/js": "^10.0.1", "@happy-dom/global-registrator": "^21.0.4", "@testing-library/jest-dom": "^6.9.1 || ^7.0.1", "emoji-js": "^3.9.0", "eslint": "^10.7.0", "eslint-plugin-compat": "^7.0.2", "eslint-plugin-import": "^2.32.0", "eslint-plugin-jsdoc": "^63.0.13 || ^65.0.0", "eslint-plugin-spellcheck": "0.0.20", "eslint-plugin-testing-library": "^7.16.2", "eslint-plugin-write-good-comments": "^0.2.0", "globals": "^17.7.0", "happy-dom": "^21.0.4", "lowdb": "^7.0.1", "marked": ">=18" }, "optionalPeers": ["@eslint/compat", "@eslint/js", "@happy-dom/global-registrator", "@testing-library/jest-dom", "emoji-js", "eslint", "eslint-plugin-compat", "eslint-plugin-import", "eslint-plugin-jsdoc", "eslint-plugin-spellcheck", "eslint-plugin-testing-library", "eslint-plugin-write-good-comments", "globals", "happy-dom", "lowdb", "marked"], "bin": { "vbc-build": "app/buildCli.js", "vbc-service": "app/serviceCli.js" } }, "sha512-rs1DkUVQXVF5eCMpirPM5Mx+2TL6mcZh8xKM8vIiUIo1wu2/pt67xd9Gf/2kryD05S+ny2hFS/+hwK7g0FD3yQ=="],
 
     "@vanilla-bean/hypertether": ["@vanilla-bean/hypertether@1.2.2", "", {}, "sha512-hg7k4jsR77f8SKY25M00ZtqL9lUQ6XPrlmh9NnaWLbLpYTczpfrHr81hg8Wfnkeuw9dLku7lQdzuTBzP66sNrg=="],
+
+    "@vanilla-bean/log": ["@vanilla-bean/log@8.0.0", "", {}, "sha512-IZrwCV+uODpdvW8Snr/+fYP1NcK/UriNeCHQrLCt+MBg61Hz8gFm84KhGypm2LY2rZQMHnogOJBwV+s43NLpqg=="],
 
     "@vanilla-bean/oxject": ["@vanilla-bean/oxject@1.0.0", "", {}, "sha512-/VusT7+8r61Q8Q6cN0HWGhkpdTr1q0hYu/i9U8glU3nw2fp9CCb071f46nlI/DOsq/BAI1gXEdD8JvS49HS+mg=="],
 
@@ -506,8 +508,6 @@
     "lodash": ["lodash@4.18.1", "", {}, "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="],
 
     "lodash.memoize": ["lodash.memoize@4.1.2", "", {}, "sha512-t7j+NzmgnQzTAYXcsHYLgimltOV1MXHtlOWf6GjL9Kj8GK5FInw5JotxvbOs+IvV1/Dzo04/fCGfLVs7aXb4Ag=="],
-
-    "log": ["log@github:fatlard1993/log#e0d55f6", {}, "fatlard1993-log-e0d55f6", "sha512-m5d8UR7pds6f7cCsUocaPM8rtLKgKpUmHfBFXtl4tBWaESchV1L3j08o5UzFZBfVZofaITVk1fecAjwwXBFWbQ=="],
 
     "lowdb": ["lowdb@7.0.1", "", { "dependencies": { "steno": "^4.0.2" } }, "sha512-neJAj8GwF0e8EpycYIDFqEPcx9Qz4GUho20jWFR7YiFeXzF1YMLdxB36PypcTSPMA+4+LvgyMacYhlr18Zlymw=="],
 
