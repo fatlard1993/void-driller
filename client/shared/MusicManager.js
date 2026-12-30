@@ -1,3 +1,4 @@
+import { clientLog } from '../../utils/logger.js';
 import gameContext from './gameContext.js';
 
 /**
@@ -37,7 +38,7 @@ export default class MusicManager {
 		try {
 			await this.scene.loadMusicIfNeeded(soundKey);
 		} catch (error) {
-			console.error('[MusicManager] Failed to load music:', error);
+			clientLog.error('[MusicManager] Failed to load music:', error);
 			return;
 		}
 
@@ -46,7 +47,7 @@ export default class MusicManager {
 
 		// Check if sound exists
 		if (!this.scene.sound.get(soundKey)) {
-			console.warn(`[MusicManager] Music track not found: ${soundKey}`);
+			clientLog.warn(`[MusicManager] Music track not found: ${soundKey}`);
 			return;
 		}
 
@@ -104,7 +105,7 @@ export default class MusicManager {
 	 */
 	_playLoop() {
 		if (!this.config.loops || this.config.loops.length === 0) {
-			console.warn('No loop sections defined');
+			clientLog.warn('No loop sections defined');
 			return;
 		}
 
@@ -281,7 +282,7 @@ export default class MusicManager {
 		try {
 			await this.scene.loadMusicIfNeeded('music/transport_transition');
 		} catch (error) {
-			console.error('[MusicManager] Failed to load transition music:', error);
+			clientLog.error('[MusicManager] Failed to load transition music:', error);
 			// Continue anyway - callback still needs to be called
 		}
 

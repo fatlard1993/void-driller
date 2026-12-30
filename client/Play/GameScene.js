@@ -103,7 +103,7 @@ export default class GameScene extends Phaser.Scene {
 
 		// Check if it's in our deferred music list
 		if (!deferredMusic.includes(musicKey)) {
-			console.warn(`[GameScene] Music key not in deferred list: ${musicKey}`);
+			clientLog.warn(`[GameScene] Music key not in deferred list: ${musicKey}`);
 			return;
 		}
 
@@ -117,7 +117,7 @@ export default class GameScene extends Phaser.Scene {
 			});
 
 			this.load.once('loaderror', file => {
-				console.error(`[GameScene] Failed to load music: ${musicKey}`, file);
+				clientLog.error(`[GameScene] Failed to load music: ${musicKey}`, file);
 				reject(new Error(`Failed to load music: ${musicKey}`));
 			});
 
@@ -375,7 +375,7 @@ export default class GameScene extends Phaser.Scene {
 							gameContext.serverState.world.grid[x][y].ground.sprite = new Ground(this, x, y, gridConfig.ground.type);
 							gameContext.sceneLayers.ground.add(gameContext.serverState.world.grid[x][y].ground.sprite);
 						} catch (err) {
-							console.error(`🎮 ERROR creating ground at (${x},${y}):`, err.message, gridConfig.ground);
+							clientLog.error(`🎮 ERROR creating ground at (${x},${y}):`, err.message, gridConfig.ground);
 							throw err;
 						}
 					}
@@ -551,7 +551,7 @@ export default class GameScene extends Phaser.Scene {
 								gameContext.briefings[worldName] ? 0 : 1000,
 							); // Delay if showing briefing
 						} else {
-							console.warn('[GameScene] No music config found for world:', worldName);
+							clientLog.warn('[GameScene] No music config found for world:', worldName);
 						}
 					}, 500);
 				}, 1000);
@@ -793,7 +793,7 @@ export default class GameScene extends Phaser.Scene {
 					gameContext.briefings[worldName] ? 0 : 1000,
 				); // Delay if showing briefing
 			} else {
-				console.warn('[GameScene] No music config found for world:', worldName);
+				clientLog.warn('[GameScene] No music config found for world:', worldName);
 			}
 		}, fadeInDuration);
 	}
@@ -812,7 +812,7 @@ export default class GameScene extends Phaser.Scene {
 						gridConfig.ground.sprite = new Ground(this, x, y, gridConfig.ground.type);
 						gameContext.sceneLayers.ground.add(gridConfig.ground.sprite);
 					} catch (error) {
-						console.error('Error creating ground:', error, { x, y, type: gridConfig.ground.type });
+						clientLog.error('Error creating ground:', error, { x, y, type: gridConfig.ground.type });
 					}
 				}
 
@@ -838,7 +838,7 @@ export default class GameScene extends Phaser.Scene {
 								gameContext.sceneLayers.hazards.add(sprite);
 							}
 						} catch (error) {
-							console.error('Error creating hazard:', error, { x, y, hazard });
+							clientLog.error('Error creating hazard:', error, { x, y, hazard });
 						}
 					}
 				}
@@ -863,7 +863,7 @@ export default class GameScene extends Phaser.Scene {
 								gameContext.sceneLayers.items.add(sprite);
 							}
 						} catch (error) {
-							console.error('Error creating item:', error, { x, y, item });
+							clientLog.error('Error creating item:', error, { x, y, item });
 						}
 					}
 				}
@@ -889,7 +889,7 @@ export default class GameScene extends Phaser.Scene {
 		// Recreate players
 		gameContext.serverState.players.forEach(player => {
 			if (!player || !player.position) {
-				console.error('Invalid player data:', player);
+				clientLog.error('Invalid player data:', player);
 				return;
 			}
 

@@ -1,6 +1,9 @@
 import { Button, Content, Elem, styled, writeStorage, theme } from '@vanilla-bean/components';
 import gameContext from './gameContext';
 
+// What colors a message in the browser's own console reads as litter here
+const COLOR_CODES = /\u001B\[\d+m/g; // eslint-disable-line no-control-regex
+
 // Each kind of entry in the color of its role
 const logIntent = { error: 'danger', warn: 'warning', log: 'info', info: 'success' };
 
@@ -75,7 +78,7 @@ export default class DebugLog extends (styled.Component`
 		Object.entries({ log: 'LOG', error: 'ERROR', warn: 'WARN' }).forEach(([method, label]) => {
 			console[method] = (...args) => {
 				original[method](...args);
-				window.debugLogComponent?.addLog(`${label}: ${args.join(' ')}`, method);
+				window.debugLogComponent?.addLog(`${label}: ${args.join(' ').replaceAll(COLOR_CODES, '')}`, method);
 			};
 			console[method].debugLogWrapped = true;
 		});

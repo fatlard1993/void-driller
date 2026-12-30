@@ -1,4 +1,5 @@
 import { Elem, Icon, styled, Button, delay, theme } from '@vanilla-bean/components';
+import { clientLog } from '../../utils/logger.js';
 import gameContext from './gameContext';
 import bookendConfig from './bookendConfig.js';
 
@@ -252,7 +253,7 @@ class AudioPlayer extends styled.Component(
 			this.currentAudio = new Audio(blobUrl);
 			this.audioBlobUrl = blobUrl; // Store for cleanup
 		} catch (e) {
-			console.error('[AudioPlayer] Error loading audio as blob:', e);
+			clientLog.error('[AudioPlayer] Error loading audio as blob:', e);
 			// Fallback to direct URL
 			this.currentAudio = new Audio(path);
 		}
@@ -492,7 +493,7 @@ class AudioPlayer extends styled.Component(
 
 		// Wait for audio to be fully loaded (readyState 4 = HAVE_ENOUGH_DATA)
 		if (audioElement.readyState < 4) {
-			console.warn('[AudioPlayer] Audio not fully loaded yet, cannot skip');
+			clientLog.warn('[AudioPlayer] Audio not fully loaded yet, cannot skip');
 			return;
 		}
 
@@ -507,7 +508,7 @@ class AudioPlayer extends styled.Component(
 		try {
 			audioElement.currentTime = clampedTime;
 		} catch (e) {
-			console.error('[AudioPlayer] Error setting currentTime:', e);
+			clientLog.error('[AudioPlayer] Error setting currentTime:', e);
 		}
 	}
 

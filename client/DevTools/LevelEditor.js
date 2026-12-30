@@ -1,6 +1,7 @@
 import { styled, theme, Elem, Button, Component, copyToClipboard, capitalize } from '@vanilla-bean/components';
 
 import { minerals } from '../../constants/minerals';
+import { clientLog } from '../../utils/logger.js';
 
 const getMineralLabel = (colorKey, mineral) => {
 	const colorName = capitalize(colorKey);
@@ -173,7 +174,7 @@ export class LevelEditor extends Component {
 			}
 			this.refresh();
 		} catch (error) {
-			console.error('Failed to load worlds:', error);
+			clientLog.error('Failed to load worlds:', error);
 		}
 	}
 
@@ -1788,7 +1789,7 @@ export class LevelEditor extends Component {
 					const mineral = minerals[mineralType];
 
 					if (!mineral) {
-						console.warn('No mineral found for type:', itemType, '-> extracted:', mineralType);
+						clientLog.warn('No mineral found for type:', itemType, '-> extracted:', mineralType);
 						return;
 					}
 
@@ -2234,7 +2235,7 @@ export class LevelEditor extends Component {
 			const asteroid = await response.json();
 			this.state.asteroid = asteroid;
 		} catch (error) {
-			console.error('Generation failed:', error);
+			clientLog.error('Generation failed:', error);
 			alert('Failed to generate asteroid: ' + error.message);
 		} finally {
 			this.state.generating = false;
@@ -2261,7 +2262,7 @@ export class LevelEditor extends Component {
 				alert('Save failed: ' + result.message);
 			}
 		} catch (error) {
-			console.error('Save failed:', error);
+			clientLog.error('Save failed:', error);
 			alert('Save failed: ' + error.message);
 		} finally {
 			this.state.saving = false;
@@ -2272,7 +2273,7 @@ export class LevelEditor extends Component {
 	async handleCopyToClipboard() {
 		const copied = await copyToClipboard(JSON.stringify(this.state.asteroid, null, 2));
 
-		if (copied) console.log('✅ Asteroid JSON copied to clipboard');
-		else console.error('Failed to copy the asteroid JSON to the clipboard');
+		if (copied) clientLog('✅ Asteroid JSON copied to clipboard');
+		else clientLog.error('Failed to copy the asteroid JSON to the clipboard');
 	}
 }

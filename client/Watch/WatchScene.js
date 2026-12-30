@@ -7,6 +7,7 @@ import gameContext from '../shared/gameContext';
 import { Ground, Item, Spaceco, Drill, Lava, Gas, ScreenLayer } from '../Play/GameObjects';
 import { createAlien } from '../Play/GameObjects/aliens';
 import { vehicles, drills } from '../../constants';
+import { clientLog } from '../../utils/logger.js';
 import Notify from '../shared/Notify';
 import { href, paths } from '../paths';
 
@@ -75,7 +76,7 @@ export default class WatchScene extends Phaser.Scene {
 						gameContext.sceneLayers.ground.add(ground);
 						grid[x][y].ground.sprite = ground;
 					} catch (error) {
-						console.error(`[WatchScene] Error creating ground at (${x},${y}):`, error);
+						clientLog.error(`[WatchScene] Error creating ground at (${x},${y}):`, error);
 					}
 				}
 
@@ -117,7 +118,7 @@ export default class WatchScene extends Phaser.Scene {
 								gameContext.sceneLayers.items.add(sprite);
 							}
 						} catch (error) {
-							console.warn(`[WatchScene] Error creating item "${item.name}" at (${x},${y}):`, error.message);
+							clientLog.warn(`[WatchScene] Error creating item "${item.name}" at (${x},${y}):`, error.message);
 						}
 					});
 				}
@@ -348,7 +349,7 @@ export default class WatchScene extends Phaser.Scene {
 						gameContext.sceneLayers.ground.add(ground);
 						grid[x][y].ground.sprite = ground;
 					} catch (error) {
-						console.error(`[WatchScene] Error creating ground at (${x},${y}):`, error);
+						clientLog.error(`[WatchScene] Error creating ground at (${x},${y}):`, error);
 					}
 				}
 
@@ -384,7 +385,7 @@ export default class WatchScene extends Phaser.Scene {
 								gameContext.sceneLayers.items.add(sprite);
 							}
 						} catch (error) {
-							console.warn(`[WatchScene] Error creating item "${item.name}" at (${x},${y}):`, error.message);
+							clientLog.warn(`[WatchScene] Error creating item "${item.name}" at (${x},${y}):`, error.message);
 						}
 					});
 				}
